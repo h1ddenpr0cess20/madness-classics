@@ -7,6 +7,10 @@
  *     node scripts/migrate.mjs ../rocknroller          # says what it changed
  *     node scripts/migrate.mjs ../rocknroller --dry    # only says what it would
  *
+ * That takes in `madness-engine/audio`: the engine's has been rebuilt since, and
+ * the one the games were made with is here, so they sound as they always have.
+ * To give a game the new one, send that import back to `madness-engine/audio`.
+ *
  * Then `npm install` in the game, and update its `madness-engine` with it.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';

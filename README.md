@@ -7,6 +7,7 @@ The characters, sets, bands, gear and buildings of the games [Madness Engine](ht
 | `madness-classics/characters` | The sculpted cast: people, animals, monsters, and the games' own versions of them. `CHARACTERS` has them all by name. |
 | `madness-classics/props` | The games' pickups and treasure (`CLASSIC_PROPS`), and everything `madness-engine/props` exports, so it can stand in for it. |
 | `madness-classics/moods` | The games' sets: light, sky, reflections, film, weather and music, for `stage.setMood`. |
+| `madness-classics/audio` | The sound engine the games were made with, as it was: bursts, tones, jingles and loops. The engine's own has since been rebuilt. |
 | `madness-classics/music/…` | The bands and their themes, music theory, and the scores of the Moat games (`moat`, `moat-ii`, `moat-iii`). |
 | `madness-classics/venue/…` | Tile-based venues: their rules, physics and meshes ([guide](docs/venue.md)). |
 | `madness-classics/scenery/…` | Streets, traffic, light shows, dungeons, mazes and stage gear. |

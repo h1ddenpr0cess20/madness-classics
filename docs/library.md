@@ -284,6 +284,10 @@ Painted on canvases at startup. `painters` is the toolkit and the floors and wal
 | `textures/town/textures` | `textures` (petroll, metrlol) | The materials the ground and the walls are drawn with: each surface's floor texture (`paint.js`) and its bump, the color and the night's light in the vertex colors, and how it shines — oil and pu… |
 | `textures/venue` | `venue` (metroll, rocknroller, rocknroller-ii, rocknroller-iii) | Every texture, painted on a canvas at startup: the floors and walls of the sets (concrete, planks, lino, carpet, diamond plate, grass, wet asphalt, dirt, grating, cobbles; plywood, foam, brick pape… Each game's poster names and shutter stencil are set with `bill()`. |
 
+## audio
+
+`madness-classics/audio` is the sound engine the games were made with, unchanged: `createAudio()` with its `burst`, `tone`, `jingle` and `loop`. The engine's own `madness-engine/audio` has been rebuilt since, with a limiter, rooms and places in the world; both take the same calls, so a game can change over by changing the import.
+
 ## music
 
 Made on the spot with Web Audio. `band` is a whole band with its songs (`THEMES`), `theory` its scales, forms and effects; `score` a smaller orchestra with its own themes.

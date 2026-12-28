@@ -1,4 +1,4 @@
-import { NOTE } from 'madness-engine/audio';
+import { NOTE } from '../audio.js';
 import { room } from './theory.js';
 import { hash2 } from '../hash.js';
 
