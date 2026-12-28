@@ -1,7 +1,7 @@
-import { bands } from '../models/skins.js';
+import { bands } from 'madness-engine/models/skins';
 import { axisRot, bag, cloth, cuffBand, person, strap, carry } from './person.js';
 import { sunHat } from './wardrobe.js';
-import { ease } from '../motion.js';
+import { ease } from 'madness-engine/motion';
 
 /**
  * The Tourist: on the same tour as Rock, as it happens, in every city a

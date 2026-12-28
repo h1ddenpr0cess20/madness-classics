@@ -1,4 +1,4 @@
-import { bands } from '../models/skins.js';
+import { bands } from 'madness-engine/models/skins';
 import { cloth, shell } from './person.js';
 import { child } from './kids.js';
 

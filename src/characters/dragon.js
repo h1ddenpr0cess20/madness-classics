@@ -1,6 +1,6 @@
-import { rgb, shingles } from '../models/sdf.js';
-import { grainy, mix, ramp } from '../models/skins.js';
-import { jolt, mag, pos, stepLeg } from '../motion.js';
+import { rgb, shingles } from 'madness-engine/models/sdf';
+import { grainy, mix, ramp } from 'madness-engine/models/skins';
+import { jolt, mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The Red Dragon, at the bottom of everything. About 2.5 tiles nose to

@@ -1,5 +1,5 @@
-import { noise, rgb, rotation } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
+import { noise, rgb, rotation } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
 
 /**
  * A pile of guitar picks: nine of them, slid into a heap, in the colors

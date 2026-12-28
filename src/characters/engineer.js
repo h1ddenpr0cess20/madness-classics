@@ -1,6 +1,6 @@
 import { cloth, hold, person, plate } from './person.js';
 import { beard, glasses } from './wardrobe.js';
-import { stepped } from '../motion.js';
+import { stepped } from 'madness-engine/motion';
 
 /**
  * The Engineer: a yellow hard hat, a hi-vis vest in orange with reflective

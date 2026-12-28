@@ -1,6 +1,6 @@
 import { bag, cloth, hold, person, strap } from './person.js';
 import { bandana } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Tough Guy: a tank top, arms inked from the shoulder to the wrist in

@@ -1,6 +1,6 @@
-import { bands, pelt } from '../models/skins.js';
+import { bands, pelt } from 'madness-engine/models/skins';
 import { hold, person, shell, strap } from './person.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Yeti: on holiday from the Himalaya and found its way up the Alps, a

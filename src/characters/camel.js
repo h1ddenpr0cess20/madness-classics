@@ -1,4 +1,4 @@
-import { bands, coat } from '../models/skins.js';
+import { bands, coat } from 'madness-engine/models/skins';
 import { quadruped } from './quadruped.js';
 
 /**

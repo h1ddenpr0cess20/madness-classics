@@ -1,6 +1,6 @@
-import { ease, RUN_PITCH, walkLegs, WALK_PITCH, jolt } from '../motion.js';
-import { noise, rgb, rotation } from '../models/sdf.js';
-import { coat, mix } from '../models/skins.js';
+import { ease, RUN_PITCH, walkLegs, WALK_PITCH, jolt } from 'madness-engine/motion';
+import { noise, rgb, rotation } from 'madness-engine/models/sdf';
+import { coat, mix } from 'madness-engine/models/skins';
 
 /**
  * What the four heroes have in common: a stylized body about 0.8 tiles

@@ -1,6 +1,6 @@
-import { rgb, shingles } from '../models/sdf.js';
-import { coat, grainy, mix, pelt } from '../models/skins.js';
-import { jolt } from '../motion.js';
+import { rgb, shingles } from 'madness-engine/models/sdf';
+import { coat, grainy, mix, pelt } from 'madness-engine/models/skins';
+import { jolt } from 'madness-engine/motion';
 
 /**
  * The cave bat: a furry little body, a pug face with a squashed nose, huge

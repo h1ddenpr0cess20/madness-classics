@@ -1,6 +1,6 @@
-import { coat, grainy, mix } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
-import { pos } from '../motion.js';
+import { coat, grainy, mix } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
+import { pos } from 'madness-engine/motion';
 
 /**
  * (From Blubber.)

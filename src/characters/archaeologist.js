@@ -1,4 +1,4 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { cloth, hold, onBody, person, shell } from './person.js';
 import { beard, fedora, satchel } from './wardrobe.js';
 

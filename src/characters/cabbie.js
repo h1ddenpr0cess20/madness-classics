@@ -1,7 +1,7 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { axisRot, cloth, cord, hold, onBody, person, shell, strap } from './person.js';
 import { cap } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Cab Driver: twenty years behind the wheel of a yellow cab and out of

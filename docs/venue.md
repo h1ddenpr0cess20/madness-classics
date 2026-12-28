@@ -5,9 +5,9 @@ The venue modules provide the tile-based world format used by the rolling games.
 Import modules through their subpaths:
 
 ```js
-import { Venue, buildVenue } from 'madness-engine/venue/venue';
-import { createVenueMeshes, createExit } from 'madness-engine/venue/scenery';
-import { createGig, stepGig } from 'madness-engine/venue/gig';
+import { Venue, buildVenue } from 'madness-classics/venue/venue';
+import { createVenueMeshes, createExit } from 'madness-classics/venue/scenery';
+import { createGig, stepGig } from 'madness-classics/venue/gig';
 ```
 
 ## Build a venue
@@ -95,4 +95,4 @@ The simulation module exports tuning constants for grip, rev, sticky ground, ice
 | `venue/hype`, `venue/integrity`, `venue/smash`, `venue/roll` | Score/combo, player integrity, impact grading, and rolling motion. |
 | `venue/loading`, `venue/foemesh` | Loading UI and game-specific foe mesh integration. |
 
-See the [module map](reference/modules.md) for other engine import paths.
+See the engine's [module map](https://github.com/h1ddenpr0cess20/madness-engine/blob/main/docs/reference/modules.md) for other engine import paths.

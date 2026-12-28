@@ -1,6 +1,6 @@
 import { cloth, cuffBand, hold, person, plate } from './person.js';
 import { chestPrint } from './metalwear.js';
-import { stepped } from '../motion.js';
+import { stepped } from 'madness-engine/motion';
 
 /**
  * The Scene Kid: a flat-ironed side-swept fringe dyed black with a neon

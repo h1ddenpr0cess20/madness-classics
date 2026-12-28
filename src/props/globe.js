@@ -1,6 +1,6 @@
-import { noise, rgb } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
-import { letters, plate } from '../models/lettering.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
+import { letters, plate } from 'madness-engine/models/lettering';
 
 /**
  * A snow globe: a souvenir, three hide at every stop. A turned base of dark

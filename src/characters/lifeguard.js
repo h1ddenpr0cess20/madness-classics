@@ -1,5 +1,5 @@
 import { bag, cloth, hold, person, shell, strap } from './person.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Lifeguard: a volunteer surf lifesaver at Bondi, in the red and

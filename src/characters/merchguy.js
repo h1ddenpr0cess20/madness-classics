@@ -1,6 +1,6 @@
 import { bag, cloth, hold, person, strap } from './person.js';
 import { baseballCap } from './metalwear.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Merch Guy: a hoodie, a lanyard with a laminated card he is very proud

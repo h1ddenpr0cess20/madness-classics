@@ -1,4 +1,4 @@
-import { rgb } from '../models/sdf.js';
+import { rgb } from 'madness-engine/models/sdf';
 import { bodyField, cloth, hold, person, shell, strap } from './person.js';
 import { beanie } from './metalwear.js';
 import { beard } from './wardrobe.js';

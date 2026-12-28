@@ -1,6 +1,6 @@
-import { rgb, shingles } from '../models/sdf.js';
-import { mix, smooth } from '../models/skins.js';
-import { ease, jolt, pos, stepped } from '../motion.js';
+import { rgb, shingles } from 'madness-engine/models/sdf';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { ease, jolt, pos, stepped } from 'madness-engine/motion';
 
 /**
  * The birds, as one skeleton in different feathers: a body like an egg

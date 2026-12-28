@@ -1,5 +1,5 @@
-import { FLOORS, azulejo, belt, block, canvas, canvasWall, clapboard, cliff, corrugated, curtain, damask, designed, fence, flats, foam, haussmann, hedge, hull, mix, none, plywood, random, sandstone, shoji, stone, stucco, texture, textures, timber, wallpaper } from './painters.js';
-export { copyOf, tiled } from './painters.js';
+import { FLOORS, azulejo, belt, block, canvas, canvasWall, clapboard, cliff, corrugated, curtain, damask, designed, fence, flats, foam, haussmann, hedge, hull, mix, none, plywood, random, sandstone, shoji, stone, stucco, texture, textures, timber, wallpaper } from 'madness-engine/textures/painters';
+export { copyOf, tiled } from 'madness-engine/textures/painters';
 export { FLOORS, canvas, mix, random, texture };
 
 export const cached = (key, make) => {

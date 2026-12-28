@@ -1,6 +1,6 @@
-import { rgb } from '../models/sdf.js';
-import { grainy } from '../models/skins.js';
-import { letters } from '../models/lettering.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { grainy } from 'madness-engine/models/skins';
+import { letters } from 'madness-engine/models/lettering';
 
 /**
  * The traffic, sculpted: a sedan, a hatchback, a pickup, a box truck, a

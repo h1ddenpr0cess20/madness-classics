@@ -1,7 +1,7 @@
 import { shell } from './humanoid.js';
 import { band } from './quadruped.js';
-import { coat, grainy, ramp } from '../models/skins.js';
-import { jolt, mag, pos, stepLeg } from '../motion.js';
+import { coat, grainy, ramp } from 'madness-engine/models/skins';
+import { jolt, mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The goblin: a sneaky little thing, hunched over on bent knees, with a big

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Madness Classics</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #14161c; color: #eceae4; font: 14px/1.4 system-ui, sans-serif; }
+      body { display: grid; grid-template-columns: 280px 1fr; }
+      #side { display: flex; flex-direction: column; gap: 8px; padding: 12px; min-height: 0; height: 100vh; box-sizing: border-box; border-right: 1px solid #2a2e38; }
+      #side h1 { font-size: 16px; margin: 0; }
+      #side input, #side select { font: inherit; color: inherit; background: #1f232c; border: 1px solid #353a47; border-radius: 6px; padding: 6px 8px; width: 100%; box-sizing: border-box; }
+      #list { overflow: auto; flex: 1; min-height: 0; }
+      #list h2 { font-size: 12px; font-weight: 600; color: #9aa0ae; margin: 12px 0 4px; }
+      #list a { display: block; padding: 3px 8px; border-radius: 4px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+      #list a:hover { background: #1f232c; }
+      #list a[aria-current] { background: #35507a; }
+      #view { position: relative; min-width: 0; }
+      #stage { position: absolute; inset: 0; }
+      #info { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 6px; background: #14161ccc; }
+      #error { position: absolute; left: 12px; top: 12px; color: #ff9a8a; }
+      @media (max-width: 720px) { body { grid-template-columns: 1fr; grid-template-rows: 45vh 55vh; } #side { order: 2; height: 55vh; border-right: 0; } }
+    </style>
+  </head>
+  <body>
+    <nav id="side">
+      <h1>Madness Classics</h1>
+      <input id="search" type="search" placeholder="Search" aria-label="Search the classics" />
+      <label>Mood <select id="mood"></select></label>
+      <label>Clip <select id="clip"></select></label>
+      <div id="list"></div>
+    </nav>
+    <main id="view"><div id="stage"></div><div id="info" role="status"></div><div id="error" role="alert"></div></main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

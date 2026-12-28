@@ -1,6 +1,6 @@
 import { bag, cloth, hold, person, strap } from './person.js';
 import { longHair } from './metalwear.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Tape Trader: a teenager's long hair, a jacket with a letter on the

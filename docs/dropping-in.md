@@ -2,6 +2,8 @@
 
 This guide describes the current state of the game's integration and what the verification script actually tests. It is not a promise that swapping files is behavior-neutral in every browser or scene. Use the verifier and review the game after each migration.
 
+The library's files are in two packages now, `madness-engine` and `madness-classics`. A game already on the engine is moved to both with `scripts/migrate.mjs`, and the verifier does the same to its copies before it tests them.
+
 ## Current integration status
 
 The migration configuration lives in `scripts/drop-in/games.mjs`; the set of projects that already depend on the engine lives in `scripts/extract/sources.mjs` as `ON_ENGINE`.
@@ -28,7 +30,7 @@ The shared library stores reusable characters, props, heroes, scenery, textures,
 
 ## Run compatibility verification
 
-The verifier expects a directory containing game folders named after the configured projects. From the engine repository:
+The verifier expects a directory containing game folders named after the configured projects. From this repository, with the engine it has installed (`npm link madness-engine` to use one you are working on):
 
 ```sh
 npm run verify -- --games ../games
@@ -46,7 +48,7 @@ For a game marked `onEngine`, the script checks that:
 - files already represented in the shared library are not still present as local copies; and
 - the old `src/vendor/gfx` renderer folder is absent.
 
-It then copies the game to a temporary work directory, links the current engine repository into that copy as `node_modules/madness-engine`, and runs the game's test suite. With package verification enabled, it also packs the engine, installs that package into another copy, runs the tests, and builds with Vite.
+It then copies the game to a temporary work directory, moves its imports to the two packages, links them into that copy's `node_modules`, and runs the game's test suite. With package verification enabled, it also packs both, installs the packages into another copy, runs the tests, and builds with Vite.
 
 ### Games still using the compatibility overlay
 

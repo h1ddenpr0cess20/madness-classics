@@ -1,7 +1,7 @@
 import { axisRot, cloth, hold, person, shell } from './person.js';
 import { hornHelmet, spikedCuffs } from './metalwear.js';
 import { beard } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Viking: a horned helmet, which is wrong and he knows it, a beard

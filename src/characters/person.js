@@ -1,6 +1,6 @@
-import { coat, mix } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
-import { Skeleton } from '../models/rig.js';
+import { coat, mix } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
+import { Skeleton } from 'madness-engine/models/rig';
 import { aimHand, reachFoot, reachHand, body, bones, build, clearance, cover, fit, grip, head, hair, joints, measure, movePerson, settleOn, similar, skinTone, strands, thin } from './humanoid.js';
 
 /**

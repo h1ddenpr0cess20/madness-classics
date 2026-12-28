@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as GFX from '../src/gfx/index.js';
+import * as GFX from 'madness-engine/gfx';
 import { createLightshow, colorAt, levelAt, spotTarget, STROBE_MAX_HZ, strobeAt } from '../src/scenery/lightshow.rocknroller-iii.js';
 
 /** The least a light show asks of a set: a floor to hang over and a beat to keep. */

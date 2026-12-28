@@ -1,7 +1,7 @@
-import { mix, smooth } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { bird, plumed } from './bird.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Macaw: a scarlet macaw off the beach at Copacabana. Red all over, a

@@ -1,6 +1,6 @@
 import { BELT } from './gig.js';
 import { canvas, texture, beltTexture, cached, floorTexture, wallTexture } from '../textures/venue.js';
-import { createLavaSurface } from '../textures/lavapit.js';
+import { createLavaSurface } from 'madness-engine/textures/lavapit';
 
 /**
  * A venue as it is drawn: floors (a layer for each sort — concrete, stage

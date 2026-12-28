@@ -1,5 +1,5 @@
-import { noise, rgb } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
 
 /**
  * A lighter, held up and lit: the cheap disposable kind every pocket at the

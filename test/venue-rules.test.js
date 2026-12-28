@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as GFX from '../src/gfx/index.js';
+import * as GFX from 'madness-engine/gfx';
 import { COMBO_WINDOW, comboAt, createHype, earn, MAX_MULTIPLIER, smashed, windowLeft } from '../src/venue/hype.js';
 import { createIntegrity, cracked, heal, hurt, revive, shattered } from '../src/venue/integrity.js';
 import { closingSpeed, CRIT, GRADES, resolveImpact } from '../src/venue/smash.js';

@@ -1,6 +1,6 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 import { bones, joints, moveHumanoid, side } from './humanoid.js';
-import { stepped } from '../motion.js';
+import { stepped } from 'madness-engine/motion';
 
 /**
  * The Robot Waiter: from the robot restaurant in Shinjuku, which is a man

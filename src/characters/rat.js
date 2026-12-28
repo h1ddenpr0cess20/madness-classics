@@ -1,6 +1,6 @@
-import { rgb, rotation, shingles } from '../models/sdf.js';
-import { bands, coat, grainy, mix, pelt, ramp } from '../models/skins.js';
-import { ease, jolt, mag, pos, stepLeg } from '../motion.js';
+import { rgb, rotation, shingles } from 'madness-engine/models/sdf';
+import { bands, coat, grainy, mix, pelt, ramp } from 'madness-engine/models/skins';
+import { ease, jolt, mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The giant rat: hunched, heavy in the haunches, a long bare tail, big

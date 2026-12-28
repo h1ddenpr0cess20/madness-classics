@@ -1,5 +1,5 @@
 import { cloth, hold, person, shell } from './person.js';
-import { stepped } from '../motion.js';
+import { stepped } from 'madness-engine/motion';
 
 /**
  * The Knight: head to foot in plate, a helm with a slit in it and a plume

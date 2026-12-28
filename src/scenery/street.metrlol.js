@@ -1,4 +1,4 @@
-import { coat, grainy } from '../models/skins.js';
+import { coat, grainy } from 'madness-engine/models/skins';
 
 /**
  * The furniture of the streets and yards, sculpted. Each stands on the

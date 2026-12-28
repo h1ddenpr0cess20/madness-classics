@@ -1,7 +1,7 @@
-import { bands } from '../models/skins.js';
+import { bands } from 'madness-engine/models/skins';
 import { buttons, cloth, cuffBand, person, shell, carry } from './person.js';
 import { guitar } from './metalwear.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Headliner: a giant of a rock god, broad as a door at the shoulders

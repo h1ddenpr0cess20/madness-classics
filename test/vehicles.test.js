@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import * as GFX from '../src/gfx/index.js';
-import { bakeData } from '../src/models/legacy-bake.js';
+import * as GFX from 'madness-engine/gfx';
+import { bakeData } from 'madness-engine/models/legacy-bake';
 import { mountWheels, VEHICLES, wheel, truckwheel } from '../src/scenery/vehicles.js';
 import { VEHICLES as METRLOL } from '../src/scenery/vehicles.metrlol.js';
 

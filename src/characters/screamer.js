@@ -1,7 +1,7 @@
-import { rgb } from '../models/sdf.js';
+import { rgb } from 'madness-engine/models/sdf';
 import { cloth, cord, hold, person } from './person.js';
 import { longHair } from './metalwear.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Screamer: no shirt, a rib cage you could use for a xylophone, tattoos

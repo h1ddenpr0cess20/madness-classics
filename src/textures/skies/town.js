@@ -1,4 +1,4 @@
-import * as GFX from '../../gfx/index.js';
+import * as GFX from 'madness-engine/gfx';
 
 /** Where the moon is: high, behind the camera's left shoulder at the start, for the shadows. */
 export const MOON = Object.freeze(new GFX.Vector3(-0.35, 1, 0.55).normalize());

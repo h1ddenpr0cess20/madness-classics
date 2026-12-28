@@ -1,6 +1,6 @@
 import { cloth, hold, person, plate } from './person.js';
 import { battleVest, beanie, hoodDown } from './metalwear.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Pause Protester: a woolly hat, a hi-vis vest over a hoodie, a

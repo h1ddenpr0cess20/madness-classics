@@ -1,8 +1,8 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { cloth, hold, person, shell } from './person.js';
 import { cape, hood, robe } from './metalwear.js';
 import { tricorn } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Carnival Mask: somebody at the Carnevale in the full bauta, the

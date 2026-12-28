@@ -1,6 +1,6 @@
 import { cloth, person, strap, tube, carry } from './person.js';
 import { glasses, suitFront } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Mogul: owns the studio, the lot, and the rights to your face. A

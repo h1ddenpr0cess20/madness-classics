@@ -1,8 +1,8 @@
-import { coat, mix, smooth } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { coat, mix, smooth } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { quadruped } from './quadruped.js';
 import { crocodilian, scaly, scutes } from './croc.js';
-import { hump } from '../motion.js';
+import { hump } from 'madness-engine/motion';
 
 /**
  * The Gator: up out of the swamp and onto the boardwalk, long and low and

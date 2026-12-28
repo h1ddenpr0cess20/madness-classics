@@ -1,6 +1,6 @@
 import { cloth, hold, person, strap } from './person.js';
 import { bowler } from './wardrobe.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Brass Man: a white shirt with the sleeves rolled, black braces, a

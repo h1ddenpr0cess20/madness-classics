@@ -1,6 +1,6 @@
 import { cloth, onBody, person, tube, carry } from './person.js';
 import { fedora, suitFront } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * Mr. Big: runs the docks, the cops and the rain. Vast, in a white dinner

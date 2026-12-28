@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { CHARACTERS } from '../src/characters/index.js';
 import { talking } from '../src/characters/humanoid.js';
-import { Skeleton } from '../src/models/rig.js';
+import { Skeleton } from 'madness-engine/models/rig';
 
 /** People with their hands free, and heroes holding something ready in the right. */
 const PEOPLE = ['officeguy', 'officewoman', 'oldman', 'fatwoman', 'baldguy', 'casualwoman', 'hoodieguy', 'beauty', 'oldwoman', 'fatman'];

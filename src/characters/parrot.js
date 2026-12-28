@@ -1,7 +1,7 @@
-import { mix, smooth } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { bird, plumed } from './bird.js';
-import { ease } from '../motion.js';
+import { ease } from 'madness-engine/motion';
 
 /**
  * The Animatronic Parrot: the parrot for the pirate picture, an Amazon,

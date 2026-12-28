@@ -1,7 +1,7 @@
-import { grainy, grime, mix } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { grainy, grime, mix } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { bones, joints, moveHumanoid, side } from './humanoid.dungeon-roller.js';
-import { ease, pos } from '../motion.js';
+import { ease, pos } from 'madness-engine/motion';
 
 /**
  * The skeleton: an old soldier still on its feet. A big skull with deep

@@ -1,4 +1,4 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 
 /**
  * The gas station's and the oil field's machinery, sculpted: the pumps and

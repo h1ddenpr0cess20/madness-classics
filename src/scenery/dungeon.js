@@ -1,4 +1,4 @@
-import { createLavaSurface } from '../textures/lavapit.js';
+import { createLavaSurface } from 'madness-engine/textures/lavapit';
 
 /**
  * The dungeon as it is drawn: flagstone floors, brick walls falling away into

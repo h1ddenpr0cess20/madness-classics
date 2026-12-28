@@ -1,4 +1,4 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 
 /**
  * Odds and ends for the jobs and for knocking flying: lawn flamingos,

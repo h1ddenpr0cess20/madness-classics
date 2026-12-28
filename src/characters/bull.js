@@ -1,6 +1,6 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { quadruped } from './quadruped.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Bull: a fighting bull of the Pamplona run, black, all shoulder, a

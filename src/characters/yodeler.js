@@ -1,6 +1,6 @@
 import { cloth, hold, person, shell, strap } from './person.js';
 import { mustache, sunHat } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Yodeler: from the hut at the top of the lift, in leather lederhosen

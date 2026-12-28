@@ -1,5 +1,5 @@
 import { axisRot, bag, cloth, hold, person, rigid, shell, strap } from './person.js';
-import { mag, stepped } from '../motion.js';
+import { mag, stepped } from 'madness-engine/motion';
 
 /**
  * The Theme-Park Ninja: from the ninja village at the park outside town,

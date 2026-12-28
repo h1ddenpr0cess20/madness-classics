@@ -1,7 +1,7 @@
 import { baseballCap } from './metalwear.js';
 import { bag, cloth, hold, person, plate, strap } from './person.js';
 import { print } from './wardrobe.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Street Team: a neon-yellow T-shirt that says the name of an energy

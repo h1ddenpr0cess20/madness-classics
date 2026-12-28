@@ -13,9 +13,9 @@
  * tests) there is no canvas, and everything is `{ map: null, bump: null }`.
  */
 
-import { grainFields, asphalt, azulejo, belt, block, canvas, canvasWall, carpet, checker, clapboard, cliff, cobble, concrete, corrugated, curtain, damask, designed, DETAIL, dirt, fence, flats, foam, fractal, grass, grate, gray, haussmann, hedge, hull, K, laidGrain, marble, mosaic, mud, pair, panels, pixels, planks, plate, plywood, random, sand, sandstone, scree, shoji, smoothstep, snow, stone, stucco, tatami, terracotta, texture, timber, wallpaper } from '../painters.js';
+import { grainFields, asphalt, azulejo, belt, block, canvas, canvasWall, carpet, checker, clapboard, cliff, cobble, concrete, corrugated, curtain, damask, designed, DETAIL, dirt, fence, flats, foam, fractal, grass, grate, gray, haussmann, hedge, hull, K, laidGrain, marble, mosaic, mud, pair, panels, pixels, planks, plate, plywood, random, sand, sandstone, scree, shoji, smoothstep, snow, stone, stucco, tatami, terracotta, texture, timber, wallpaper } from 'madness-engine/textures/painters';
 import { WALLS as VENUE_WALLS } from '../venue.js';
-export { canvas, copyOf, mix, random, texture, tiled } from '../painters.js';
+export { canvas, copyOf, mix, random, texture, tiled } from 'madness-engine/textures/painters';
 
 const textures = new Map();
 

@@ -1,4 +1,4 @@
-import { bands, grime } from '../models/skins.js';
+import { bands, grime } from 'madness-engine/models/skins';
 import { cuffBand, person, strap, carry } from './person.js';
 
 /**

@@ -1,6 +1,6 @@
-import { fbm, noise, rgb, rotation } from '../models/sdf.js';
-import { mix, smooth } from '../models/skins.js';
-import { jolt, mag, pos } from '../motion.js';
+import { fbm, noise, rgb, rotation } from 'madness-engine/models/sdf';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { jolt, mag, pos } from 'madness-engine/motion';
 
 /**
  * The cats: one sculpt — a cat standing, facing +z, feet on y = 0, about a

@@ -1,5 +1,5 @@
-import { coat } from '../models/skins.js';
-import { ease, jolt, mag, pos, stepLeg } from '../motion.js';
+import { coat } from 'madness-engine/models/skins';
+import { ease, jolt, mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The Scarab: the sacred beetle of the tombs, the size of a dog, its shell

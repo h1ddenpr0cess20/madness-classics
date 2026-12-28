@@ -1,11 +1,9 @@
 import { readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
+import { at, packageOf } from '../paths.mjs';
 import { controlsSource, GAMES } from './games.mjs';
 import { ORIGINS } from './library-diff.mjs';
-
-const SRC = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
@@ -110,9 +108,9 @@ export const { isBaked, readyAll, ready, preload } = createCastLibrary({
 export function libraryStubs(name, dir) {
   for (const [gamePath, libPath] of Object.entries(ORIGINS[name])) {
     if (gamePath.includes('#')) continue;
-    const text = readFileSync(join(SRC, libPath), 'utf8');
+    const text = readFileSync(at(libPath), 'utf8');
     const hasDefault = /^export default\b/m.test(text) || /^export \{[^}]*\bdefault\b/m.test(text);
-    const spec = `madness-engine/${libPath.replace(/\.js$/, '')}`;
+    const spec = `${packageOf(libPath)}/${libPath.replace(/\.js$/, '')}`;
     put(dir, gamePath, `export * from '${spec}';\n${hasDefault ? `export { default } from '${spec}';\n` : ''}`);
   }
 }

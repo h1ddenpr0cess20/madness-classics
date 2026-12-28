@@ -1,4 +1,4 @@
-import { rotation, Sculpt } from '../models/sdf.js';
+import { rotation, Sculpt } from 'madness-engine/models/sdf';
 import { cloth } from './person.js';
 
 /**

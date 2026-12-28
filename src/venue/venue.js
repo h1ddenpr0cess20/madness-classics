@@ -1,4 +1,4 @@
-import { World } from '../physics.js';
+import { World } from 'madness-engine/physics';
 
 /**
  * A venue is a grid of tiles, as a Madness course is: each tile has its own

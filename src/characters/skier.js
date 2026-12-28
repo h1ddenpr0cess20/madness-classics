@@ -1,5 +1,5 @@
 import { axisRot, bag, cloth, hold, person, plate, shell, strap } from './person.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Skier: down off the black run in a lot of very expensive anorak, hot

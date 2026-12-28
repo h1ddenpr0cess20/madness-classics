@@ -1,6 +1,6 @@
-import { rgb } from '../models/sdf.js';
-import { grainy, mix, ramp } from '../models/skins.js';
-import { jolt } from '../motion.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { grainy, mix, ramp } from 'madness-engine/models/skins';
+import { jolt } from 'madness-engine/motion';
 
 /**
  * The wraith: a hooded specter with no legs, floating. A cowl with only

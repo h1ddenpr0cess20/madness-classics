@@ -5,10 +5,10 @@
  * head is about 0.1 across round (0, 0.67, 0); its crown is at about 0.775.
  */
 
-import { rgb } from '../models/sdf.js';
-import { noise } from '../models/sdf.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { noise } from 'madness-engine/models/sdf';
 import { bag, onBody, shell, strap } from './humanoid.js';
-import { GLYPHS } from '../models/lettering.js';
+import { GLYPHS } from 'madness-engine/models/lettering';
 
 const HEAD = { bone: 'head' };
 

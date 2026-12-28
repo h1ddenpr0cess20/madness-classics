@@ -13,11 +13,11 @@
  */
 
 import { CHARACTERS } from '../characters/index.js';
-import * as GFX from '../gfx/index.js';
+import * as GFX from 'madness-engine/gfx';
 import { PROPS as ALL_PROPS } from '../props/index.js';
-import { createRenderer as engineRenderer } from '../stage.js';
+import { createRenderer as engineRenderer } from 'madness-engine/stage';
 import { paintRoom as venueRoom } from '../textures/rooms/venue.js';
-import { createModel } from './model.js';
+import { createModel } from 'madness-engine/models/model';
 
 export async function startViewer({ definitions = [], paintRoom = venueRoom, createRenderer = engineRenderer } = {}) {
   const params = new URLSearchParams(location.search);

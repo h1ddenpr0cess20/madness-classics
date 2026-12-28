@@ -1,5 +1,5 @@
-import { coat } from '../models/skins.js';
-import { fbm } from '../models/sdf.js';
+import { coat } from 'madness-engine/models/skins';
+import { fbm } from 'madness-engine/models/sdf';
 import { collar, quadruped } from './quadruped.js';
 
 /**

@@ -1,4 +1,4 @@
-import { grime } from '../models/skins.js';
+import { grime } from 'madness-engine/models/skins';
 import { cloth, cord, hold, person, plate, shell, skirt, strap, trunk } from './person.js';
 
 /**

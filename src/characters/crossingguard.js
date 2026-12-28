@@ -1,5 +1,5 @@
-import { letters } from '../models/lettering.js';
-import { rgb } from '../models/sdf.js';
+import { letters } from 'madness-engine/models/lettering';
+import { rgb } from 'madness-engine/models/sdf';
 import { cloth, hold, person, shell } from './person.js';
 import { glasses } from './wardrobe.js';
 

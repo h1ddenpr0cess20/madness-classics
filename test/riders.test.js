@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { CHARACTERS } from '../src/characters/index.js';
-import { Skeleton } from '../src/models/rig.js';
-import { Sculpt } from '../src/models/sdf.js';
+import { Skeleton } from 'madness-engine/models/rig';
+import { Sculpt } from 'madness-engine/models/sdf';
 
 const NAMES = ['skaterRiding', 'bikeman', 'bikewoman', 'bmxrider'];
 const sculpt = (def) => {

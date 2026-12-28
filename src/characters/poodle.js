@@ -1,6 +1,6 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { quadruped } from './quadruped.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Poodle: a standard, in the full continental clip, groomed this

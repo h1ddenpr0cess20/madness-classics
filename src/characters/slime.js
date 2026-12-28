@@ -11,7 +11,7 @@
  * attack, hit or ko, as for the sculpted models (model.js).
  */
 
-import { ease, jolt, pacer } from '../motion.js';
+import { ease, jolt, pacer } from 'madness-engine/motion';
 
 /** The orb's palette; each slime is near one of these. */
 const STOPS = ['#38f2b6', '#37c8f7', '#8f7bff', '#ff62c8', '#ffc861'];

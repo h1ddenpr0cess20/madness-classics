@@ -1,4 +1,4 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 
 /**
  * A key: big, old and gold. A bow of three rings round a boss, a collar,

@@ -1,5 +1,5 @@
 import { bag, cloth, person, plate, strap, carry } from './person.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Autograph Hunter: a fan in a T-shirt with Rock's face on it (it is

@@ -1,5 +1,5 @@
 import { glass, glow, gloss, kit, metal, seeded, std, X, Z } from './dressing.js';
-import { woodTexture } from '../../textures/wood.js';
+import { woodTexture } from 'madness-engine/textures/wood';
 
 /**
  * The furniture of the places on the tour (see decor.js, which these

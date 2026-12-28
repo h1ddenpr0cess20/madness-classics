@@ -1,0 +1,49 @@
+{
+  "name": "madness-classics",
+  "version": "0.1.0",
+  "description": "The characters, sets, moods, bands and gear of the rolling games that Madness Engine grew out of, to use with the engine",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    "./characters": "./src/characters/index.js",
+    "./props": "./src/props/index.js",
+    "./moods": "./src/moods/index.js",
+    "./buildings": "./src/buildings/index.js",
+    "./*.js": "./src/*.js",
+    "./*": "./src/*.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "lint": "eslint .",
+    "migrate": "node scripts/migrate.mjs",
+    "verify": "node scripts/verify-drop-in.mjs",
+    "viewer": "vite examples/viewer",
+    "viewer:build": "vite build examples/viewer",
+    "human-world": "vite examples/human-world",
+    "human-world:build": "vite build examples/human-world"
+  },
+  "peerDependencies": {
+    "madness-engine": "*"
+  },
+  "peerDependenciesMeta": {
+    "madness-engine": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "madness-engine": "github:h1ddenpr0cess20/madness-engine#c73a18ab320d0fccd3c08b6f7981f74fa3c1a0df",
+    "vite": "^8.4.5"
+  },
+  "overrides": {
+    "minimatch": "^11.0.10"
+  }
+}

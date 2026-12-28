@@ -3,9 +3,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { edited } from '../extract/edits.mjs';
+import { ENGINE } from '../paths.mjs';
 import { controlsSource, GAMES } from './games.mjs';
 
-const ENGINE = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 const ORIGINS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'extract', 'origins.json'), 'utf8'));
 
 /** Copies a game, leaving out what isn't source. */

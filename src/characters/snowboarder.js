@@ -1,6 +1,6 @@
 import { cloth, hold, onBody, person, shell, strap } from './person.js';
 import { beanie } from './metalwear.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Snowboarder: a jacket three sizes too big in lime and purple, the

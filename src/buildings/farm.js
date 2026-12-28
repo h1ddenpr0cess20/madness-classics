@@ -1,4 +1,4 @@
-import { Mesher } from '../mesher.js';
+import { Mesher } from 'madness-engine/mesher';
 import { PALETTE, barrel, chimney, crate, fenceRun, haystack, logPile, pickFrom, sack } from './common.js';
 import { cart, climbers, gabled, staddle } from './parts.js';
 

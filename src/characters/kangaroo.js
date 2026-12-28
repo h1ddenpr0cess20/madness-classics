@@ -1,5 +1,5 @@
-import { bands, coat } from '../models/skins.js';
-import { ease, hump, jolt, pos } from '../motion.js';
+import { bands, coat } from 'madness-engine/models/skins';
+import { ease, hump, jolt, pos } from 'madness-engine/motion';
 
 /**
  * The Kangaroo: a big red, up on its haunches on the tail, the thighs like

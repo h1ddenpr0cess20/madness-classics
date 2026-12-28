@@ -1,7 +1,7 @@
 import { axisRot, bag, cloth, onBody, person, plate, strap, carry } from './person.js';
 import { baseballCap } from './metalwear.js';
 import { headphones } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Production Assistant: cargo shorts whatever the weather, a crew

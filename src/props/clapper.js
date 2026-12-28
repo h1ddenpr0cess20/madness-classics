@@ -1,5 +1,5 @@
-import { rgb } from '../models/sdf.js';
-import { letters } from '../models/lettering.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { letters } from 'madness-engine/models/lettering';
 
 /**
  * A clapperboard: a black slate ruled in white — PROD at the top, ROLL,

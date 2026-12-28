@@ -1,6 +1,6 @@
-import { noise, rgb } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
-import { letters } from '../models/lettering.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
+import { letters } from 'madness-engine/models/lettering';
 import { PICK_MATERIALS, pick } from './pick.js';
 
 /**

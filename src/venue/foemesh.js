@@ -1,4 +1,4 @@
-import { createModel } from '../models/model.js';
+import { createModel } from 'madness-engine/models/model';
 
 /** How high a flyer goes over the floor where its loop starts: over the crowd's heads. */
 export const FLIGHT = 0.8;

@@ -10,7 +10,7 @@
  * `createEgg` gives { group, pose(state) } like the other creatures.
  */
 
-import { ease, jolt, pacer, share, spring } from '../motion.js';
+import { ease, jolt, pacer, share, spring } from 'madness-engine/motion';
 
 /** Marc's egg shape (shell.js): narrower at the top, a touch taller. */
 function shapeEgg(positions) {

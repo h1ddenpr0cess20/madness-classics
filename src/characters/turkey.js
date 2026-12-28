@@ -1,6 +1,6 @@
-import { fbm, noise, rgb } from '../models/sdf.js';
-import { mix, smooth } from '../models/skins.js';
-import { mag, pos, stepLeg } from '../motion.js';
+import { fbm, noise, rgb } from 'madness-engine/models/sdf';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The wild turkey tom, in display: a deep black-blue body of scalloped

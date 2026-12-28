@@ -1,6 +1,6 @@
-import { noise, rgb } from '../models/sdf.js';
-import { grainy, mix } from '../models/skins.js';
-import { ease, hump } from '../motion.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { grainy, mix } from 'madness-engine/models/skins';
+import { ease, hump } from 'madness-engine/motion';
 
 /**
  * (From Blubber.)

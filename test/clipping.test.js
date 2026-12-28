@@ -3,8 +3,8 @@ import { test } from 'node:test';
 
 import { CHARACTERS } from '../src/characters/index.js';
 import { bones, joints, worn } from '../src/characters/humanoid.js';
-import { Skeleton } from '../src/models/rig.js';
-import { Sculpt } from '../src/models/sdf.js';
+import { Skeleton } from 'madness-engine/models/rig';
+import { Sculpt } from 'madness-engine/models/sdf';
 
 /** A person posed as they are drawn: the clip, then what settles their arms and their cloth. */
 const pose = (name, clip, t, time = t) => {

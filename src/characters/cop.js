@@ -1,6 +1,6 @@
 import { buttons, cloth, person, skirt, trunk, carry } from './person.js';
 import { cap, mustache } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Flatfoot: a beat cop of the old school on Broadway, in a

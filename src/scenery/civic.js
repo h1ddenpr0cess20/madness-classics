@@ -1,4 +1,4 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 
 /**
  * The machinery of the city, sculpted (same conventions as `street.js`):

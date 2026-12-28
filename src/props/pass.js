@@ -1,6 +1,6 @@
-import { rgb } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
-import { letters, plate } from '../models/lettering.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
+import { letters, plate } from 'madness-engine/models/lettering';
 
 /**
  * A backstage pass: a laminated card on a lanyard. On the front, ALL

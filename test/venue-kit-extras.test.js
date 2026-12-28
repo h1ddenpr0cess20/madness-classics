@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import * as GFX from '../src/gfx/index.js';
+import * as GFX from 'madness-engine/gfx';
 import { BOARD_DETAIL, createFoeMeshes, FLIGHT, KNOCKED_OUT, STRIKE } from '../src/venue/foemesh.js';
 
 const foes = { walker: { move: 'walk', radius: 0.4 }, flyer: { move: 'fly', radius: 0.3 } };

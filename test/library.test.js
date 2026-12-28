@@ -4,24 +4,18 @@ import { dirname, join, relative } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { bakeData } from '../src/models/legacy-bake.js';
-import { bake } from '../src/models/model.js';
+import { isClassic, rewrite } from '../scripts/migrate.mjs';
+import { at } from '../scripts/paths.mjs';
+import { bakeData } from 'madness-engine/models/legacy-bake';
+import { bake } from 'madness-engine/models/model';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, '../src');
-const KINDS = ['characters', 'props', 'heroes', 'scenery', 'textures', 'music', 'moods'];
+const KINDS = ['characters', 'props', 'scenery', 'textures', 'music', 'moods'];
 const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
 const files = KINDS.flatMap((k) => walk(join(src, k))).map((f) => relative(src, f));
 /** `characters/punk.rocknroller-iii.js` is a version of `characters/punk.js`. */
 const VERSION = /^(.*)\.(madness|dungeon-roller|catroller|rocknroller|rocknroller-ii|rocknroller-iii|metroll|metrlol|petroll)\.js$/;
-
-test('the engine-owned bowling ball is preserved by extraction and listed in the library', () => {
-  const extraction = readFileSync(join(here, '../scripts/extract/library.mjs'), 'utf8');
-  const library = readFileSync(join(here, '../docs/library.md'), 'utf8');
-  assert.match(extraction, /ENGINE_OWNED/);
-  assert.ok(library.includes('props/bowling-ball'));
-  assert.ok(extraction.includes("ENGINE_OWNED = ['props/bowling-ball.js', 'props/book.js', 'props/book-art.js', 'props/bookcase.js', 'props/wood-table.js', 'props/wood-chair.js', 'props/track-light.js', 'props/glass-entry.js']"));
-});
 
 test('the library is laid out by what things are, and no game has a folder of its own', () => {
   for (const kind of KINDS) {
@@ -57,7 +51,7 @@ test('where every game\'s file went is recorded, and is there', () => {
   const origins = JSON.parse(readFileSync(join(here, '../scripts/extract/origins.json'), 'utf8'));
   assert.deepEqual(Object.keys(origins).sort(), ['catroller', 'dungeon-roller', 'madness', 'metrlol', 'metroll', 'petroll', 'rocknroller', 'rocknroller-ii', 'rocknroller-iii']);
   for (const [game, map] of Object.entries(origins)) {
-    for (const [from, to] of Object.entries(map)) assert.ok(existsSync(join(src, to)), `${game}: ${from} -> ${to}`);
+    for (const [from, to] of Object.entries(map)) assert.ok(existsSync(at(to)), `${game}: ${from} -> ${to}`);
   }
 });
 
@@ -106,7 +100,7 @@ test('the town\'s street models bake', async () => {
 test('every room and every sky is one painter under one name, so any can stand in for another', async () => {
   for (const [dir, name] of [['rooms', 'paintRoom'], ['skies', 'paintSky']]) {
     const painters = readdirSync(join(src, 'textures', dir));
-    assert.ok(painters.length >= 5, dir);
+    assert.ok(painters.length >= 4, dir);
     for (const f of painters) {
       const mod = await import(pathToFileURL(join(src, 'textures', dir, f)));
       assert.equal(typeof mod[name], 'function', `${dir}/${f}`);
@@ -115,7 +109,7 @@ test('every room and every sky is one painter under one name, so any can stand i
 });
 
 test('the painters are the textures the games paint with', async () => {
-  const painters = await import('../src/textures/painters.js');
+  const painters = await import('madness-engine/textures/painters');
   for (const name of ['canvas', 'texture', 'random', 'mix', 'tiled', 'concrete', 'planks', 'grass', 'cobble', 'marble', 'FLOORS']) assert.ok(name in painters, name);
   const venue = await import('../src/textures/venue.js');
   for (const name of ['floorTexture', 'wallTexture', 'beltTexture', 'grilleTexture', 'gaffTexture', 'shutterTexture', 'panelTexture', 'glowTexture']) assert.equal(typeof venue[name], 'function', name);
@@ -123,22 +117,8 @@ test('the painters are the textures the games paint with', async () => {
   assert.deepEqual(venue.floorTexture({}, 'concrete'), { map: null, bump: null });
 });
 
-test('everything is imported by name through the package, as a game imports it', async () => {
-  const starter = readFileSync(join(here, '../examples/starter/src/main.js'), 'utf8');
-  const readme = readFileSync(join(here, '../README.md'), 'utf8');
-  const specs = new Set([...`${starter}\n${readme}`.matchAll(/from '(madness-engine\/[^']+)'/g)].map((m) => m[1]));
-  assert.ok(specs.size > 15, `${specs.size} imports`);
-  globalThis.GPUBufferUsage ??= {};
-  globalThis.GPUTextureUsage ??= {};
-  for (const spec of specs) await import(spec);
-  const { CHARACTERS } = await import('madness-engine/characters');
-  const { PROPS } = await import('madness-engine/props');
-  assert.ok(CHARACTERS.punk && PROPS.pick);
-  assert.ok((await import('madness-engine/characters/diver.rocknroller')).default);
-});
-
 test('the eyes of a person and of an animal show through the face, not just through the mesh\'s errors', async () => {
-  const { build, Sculpt } = await import('../src/models/sdf.js');
+  const { build, Sculpt } = await import('madness-engine/models/sdf');
   for (const name of ['punk', 'cowboy', 'camel']) {
     const def = (await import(`../src/characters/${name}.js`)).default;
     const s = new Sculpt();
@@ -154,8 +134,8 @@ test('the eyes of a person and of an animal show through the face, not just thro
 });
 
 test('a cat\'s feet and tail stay on the floor, not through it, in every clip and as it goes from one to the next', async () => {
-  const GFX = await import('../src/gfx/index.js');
-  const { createModel } = await import('../src/models/model.js');
+  const GFX = await import('madness-engine/gfx');
+  const { createModel } = await import('madness-engine/models/model');
   const { CAT_DEFS } = await import('../src/characters/cat.js');
   const model = createModel(GFX, CAT_DEFS['cat-ginger'], { detail: 0.5 });
   const clips = ['sit', 'walk', 'stalk', 'crouch', 'run', 'swat', 'play', 'look', 'sleep', 'alert', 'stalk', 'idle'];
@@ -174,7 +154,7 @@ test('a cat\'s feet and tail stay on the floor, not through it, in every clip an
 });
 
 test('two definitions under one name are baked apart', async () => {
-  const { bake } = await import('../src/models/model.js');
+  const { bake } = await import('madness-engine/models/model');
   const one = { name: 'twin', cell: 0.02, bones: [['root', null, [0, 0, 0]]], materials: { skin: {} }, sculpt: (s) => s.sphere([0, 0.1, 0], 0.1) };
   const two = { ...one, sculpt: (s) => s.box([0, 0.1, 0], [0.2, 0.05, 0.05], 0.01) };
   const a = bake(one), b = bake(two);
@@ -183,8 +163,8 @@ test('two definitions under one name are baked apart', async () => {
 });
 
 test('a person in the sit clip is let down onto the floor-standing feet, and the chair prop is there to take them', async () => {
-  const GFX = await import('../src/gfx/index.js');
-  const { createModel } = await import('../src/models/model.js');
+  const GFX = await import('madness-engine/gfx');
+  const { createModel } = await import('madness-engine/models/model');
   const { PROPS } = await import('../src/props/index.js');
   assert.ok(PROPS.chair, 'the chair is in PROPS');
   const chair = createModel(GFX, PROPS.chair, { detail: 0.5 });
@@ -205,7 +185,7 @@ test('a person in the sit clip is let down onto the floor-standing feet, and the
 });
 
 test('skipping the shapes too far off to matter leaves the field as it was, everywhere near the surface', async () => {
-  const { Sculpt } = await import('../src/models/sdf.js');
+  const { Sculpt } = await import('madness-engine/models/sdf');
   for (const name of ['punk', 'nonna']) {
     const def = (await import(`../src/characters/${name}.js`)).default;
     const s = new Sculpt();
@@ -230,4 +210,35 @@ test('skipping the shapes too far off to matter leaves the field as it was, ever
     assert.ok(checked > 500, `${name}: ${checked} points near the surface`);
     assert.ok(worst < 1e-6, `${name}: the field is off by ${worst}`);
   }
+});
+
+test('everything is imported by name through the package, as a game imports it', async () => {
+  const { CHARACTERS } = await import('madness-classics/characters');
+  const { CLASSIC_PROPS, PROPS } = await import('madness-classics/props');
+  const engine = await import('madness-engine/props');
+  assert.ok(CHARACTERS.punk && PROPS.pick && (await import('madness-classics/moods')).MOODS.noir);
+  assert.ok((await import('madness-classics/characters/diver.rocknroller')).default);
+  assert.equal(Object.keys(CLASSIC_PROPS).length, 20);
+  // The props here can stand in for the engine's: what it exports, they do.
+  assert.equal(PROPS.chair, engine.PROPS.chair);
+  assert.deepEqual(Object.keys(engine).filter((k) => !(k in { ...engine, PROPS })), []);
+  assert.equal((await import('madness-classics/props')).createDieProp, engine.createDieProp);
+});
+
+test('nothing here is a copy of the engine\'s, or reaches out of the package', () => {
+  for (const f of walk(src)) {
+    for (const [, spec] of readFileSync(f, 'utf8').matchAll(/from '(\.[^']+)'/g)) {
+      const to = join(dirname(f), spec);
+      assert.ok(to.startsWith(join(src, '/')) && existsSync(to), `${relative(src, f)}: ${spec}`);
+    }
+  }
+});
+
+test('a game is moved: what is here is imported from here, and the engine\'s is left alone', () => {
+  assert.ok(isClassic('characters') && isClassic('characters/punk') && isClassic('music/band.js') && isClassic('props/gold'));
+  assert.ok(!isClassic('gfx') && !isClassic('heroes/marble') && !isClassic('textures/wood') && !isClassic('characters/nobody'));
+  assert.equal(
+    rewrite("import a from 'madness-engine/characters/punk';\nimport * as GFX from \"madness-engine/gfx\";\nawait import(`madness-engine/moods`);"),
+    "import a from 'madness-classics/characters/punk';\nimport * as GFX from \"madness-engine/gfx\";\nawait import(`madness-classics/moods`);",
+  );
 });

@@ -1,5 +1,5 @@
-import { grainy } from '../models/skins.js';
-import { mag, pos } from '../motion.js';
+import { grainy } from 'madness-engine/models/skins';
+import { mag, pos } from 'madness-engine/motion';
 
 /**
  * The Runaway Drum: a red-sparkle snare that nobody is playing and that is

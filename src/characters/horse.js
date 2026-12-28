@@ -1,7 +1,7 @@
-import { coat, mix, smooth } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { coat, mix, smooth } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { band } from './quadruped.js';
-import { ease, hump, jolt, mag, pos, stepLeg } from '../motion.js';
+import { ease, hump, jolt, mag, pos, stepLeg } from 'madness-engine/motion';
 
 /**
  * The Pantomime Horse: two men, one horse, no plan. A brown felt costume

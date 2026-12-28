@@ -1,5 +1,5 @@
-import { rgb } from '../models/sdf.js';
-import { grainy, mix, smooth } from '../models/skins.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { grainy, mix, smooth } from 'madness-engine/models/skins';
 
 /**
  * A revive potion: a tall teardrop of glass full of glowing gold, held in

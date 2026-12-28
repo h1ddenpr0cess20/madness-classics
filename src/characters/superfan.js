@@ -1,6 +1,6 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { axisRot, bag, cloth, hold, onBody, person, plate, shell, strap } from './person.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Superfan: has been to every show of the tour, front row, and is

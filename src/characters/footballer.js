@@ -1,5 +1,5 @@
 import { cloth, hold, person, strap } from './person.js';
-import { hump } from '../motion.js';
+import { hump } from 'madness-engine/motion';
 
 /**
  * The Beach Footballer: barefoot on the sand at Copacabana since dawn, in

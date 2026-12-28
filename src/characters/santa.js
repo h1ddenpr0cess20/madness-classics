@@ -1,6 +1,6 @@
 import { cloth, hold, person, shell, skirt, trunk } from './person.js';
 import { beard, mustache } from './wardrobe.js';
-import { mag, pos } from '../motion.js';
+import { mag, pos } from 'madness-engine/motion';
 
 /**
  * Father Christmas, cut from the Flatfoot's cloth: the same broad build and the

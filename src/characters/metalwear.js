@@ -1,4 +1,4 @@
-import { rgb } from '../models/sdf.js';
+import { rgb } from 'madness-engine/models/sdf';
 import { cuffBand, hang, onBody, onto, bodyField, shell, skirt, strap, trunk } from './humanoid.js';
 import { glasses } from './wardrobe.js';
 

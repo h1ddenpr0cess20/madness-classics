@@ -1,8 +1,8 @@
-import { rotation } from '../models/sdf.js';
-import { bands } from '../models/skins.js';
+import { rotation } from 'madness-engine/models/sdf';
+import { bands } from 'madness-engine/models/skins';
 import { cloth, person, strap, tube, carry } from './person.js';
 import { mustache } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Souvenir Seller: a sky-blue galabeya to the ankles with wide sleeves,

@@ -1,5 +1,5 @@
-import { fbm, noise, rgb } from '../models/sdf.js';
-import { mix, smooth } from '../models/skins.js';
+import { fbm, noise, rgb } from 'madness-engine/models/sdf';
+import { mix, smooth } from 'madness-engine/models/skins';
 import { quadruped } from './quadruped.js';
 
 /**

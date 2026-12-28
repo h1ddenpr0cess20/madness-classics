@@ -1,6 +1,6 @@
 import { bag, cloth, person, plate, strap, carry } from './person.js';
 import { cap } from './wardrobe.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Newsie: a kid in a baggy cap, a waistcoat over a collarless shirt,

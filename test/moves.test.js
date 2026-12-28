@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { CHARACTERS } from '../src/characters/index.js';
 import { joints } from '../src/characters/humanoid.js';
-import { Skeleton } from '../src/models/rig.js';
+import { Skeleton } from 'madness-engine/models/rig';
 
 /** A person's pose at time `t` in `clip`. */
 const pose = (name, clip, t, speed = 1) => {

@@ -1,6 +1,6 @@
 import { axisRot, bag, cloth, hold, onBody, person, strap } from './person.js';
 import { glasses } from './wardrobe.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Zine Kid: a mop of hair, huge round glasses, a band shirt of a band

@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { WEATHER } from '../src/effects.js';
-import { createFilm, DANCE, GRAIN } from '../src/film.js';
+import { WEATHER } from 'madness-engine/effects';
+import { createFilm, DANCE, GRAIN } from 'madness-engine/film';
 import { GRADES } from '../src/moods/grades.js';
 import { MOODS } from '../src/moods/index.js';
 

@@ -5,13 +5,13 @@ import { isDeepStrictEqual } from 'node:util';
 
 import * as espree from 'espree';
 
+import { at } from '../paths.mjs';
 import { edited } from '../extract/edits.mjs';
 import { lift } from '../extract/library.mjs';
 import { gradesOf, moodsOf, moodText } from '../extract/moods.mjs';
 import { engineOf, MOODS, SOURCES, SPLIT } from '../extract/sources.mjs';
 import { split } from '../extract/split.mjs';
 
-const SRC = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'src');
 export const ORIGINS = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'extract', 'origins.json'), 'utf8'));
 
 const IMPORT = /(\b(?:from|import)\s+)(['"])(\.{1,2}\/[^'"]+)\2/g;
@@ -111,11 +111,11 @@ export function compareLibrary(game, dir) {
     let theirs = readFileSync(join(dir, file), 'utf8');
     if (fn) theirs = lift(theirs, fn, SOURCES[game].find((g) => g.fn === fn && g.from === file).name);
     else theirs = edited(libPath, theirs);
-    const ours = readFileSync(join(SRC, libPath), 'utf8');
+    const ours = readFileSync(at(libPath), 'utf8');
 
     const core = coreOf(libPath);
     if (core && ours.includes(`'${core[1]}'`)) {
-      const result = compareVersion(theirs, ours, readFileSync(join(SRC, core[0]), 'utf8'), core[1]);
+      const result = compareVersion(theirs, ours, readFileSync(at(core[0]), 'utf8'), core[1]);
       if (!result.ok) return { ok: false, detail: `${gamePath} -> ${libPath}: ${result.detail}` };
       files++;
       continue;
@@ -146,14 +146,14 @@ export function compareLibrary(game, dir) {
 export async function compareMoods(game, dir) {
   if (!MOODS[game]) return null;
   const moods = await moodsOf(game, dir, ORIGINS);
-  const ours = readdirSync(join(SRC, 'moods'));
+  const ours = readdirSync(at('moods'));
   for (const m of moods) {
     const versions = ours.filter((n) => n === `${m.name}.js` || (n.startsWith(`${m.name}.`) && n.endsWith('.js')));
-    if (!versions.some((n) => readFileSync(join(SRC, 'moods', n), 'utf8') === moodText(m, `moods/${n}`))) {
+    if (!versions.some((n) => readFileSync(at(`moods/${n}`), 'utf8') === moodText(m, `moods/${n}`))) {
       return { ok: false, detail: `the library hasn't the mood of the set ${m.name} (${m.gamePath}) as the game has it (npm run extract)` };
     }
   }
-  const { GRADES } = await import(pathToFileURL(join(SRC, 'moods/grades.js')).href);
+  const { GRADES } = await import(pathToFileURL(at('moods/grades.js')).href);
   const grades = Object.entries(await gradesOf(game, dir));
   for (const [name, film] of grades) {
     const versions = Object.keys(GRADES).filter((k) => k === name || k.startsWith(`${name}.`));
@@ -165,8 +165,8 @@ export async function compareMoods(game, dir) {
 /** The town's prop kit, and the color function it needs: the game's own, to the letter, bar where the color function is found. */
 export function compareKit(dir) {
   const kit = readFileSync(join(dir, 'src/kit.js'), 'utf8').replace("from './map.js'", "from './color.js'");
-  if (kit !== readFileSync(join(SRC, 'kit.js'), 'utf8')) return { ok: false, detail: 'kit.js differs' };
-  const color = readFileSync(join(SRC, 'color.js'), 'utf8').trim();
+  if (kit !== readFileSync(at('kit.js'), 'utf8')) return { ok: false, detail: 'kit.js differs' };
+  const color = readFileSync(at('color.js'), 'utf8').trim();
   if (!readFileSync(join(dir, 'src/map.js'), 'utf8').includes(color)) return { ok: false, detail: 'linearRGB is not the map\'s own' };
   return { ok: true };
 }

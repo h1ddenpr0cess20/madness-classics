@@ -1,6 +1,6 @@
-import { rgb } from '../models/sdf.js';
-import { mix } from '../models/skins.js';
-import { letters } from '../models/lettering.js';
+import { rgb } from 'madness-engine/models/sdf';
+import { mix } from 'madness-engine/models/skins';
+import { letters } from 'madness-engine/models/lettering';
 
 /**
  * A demo tape: a cassette in a dark shell, its two halves screwed together

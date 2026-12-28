@@ -1,7 +1,7 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { bag, cloth, hold, person, strap } from './person.js';
 import { glasses, sunHat } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Beach Vendor: up and down the sand at Copacabana all day with

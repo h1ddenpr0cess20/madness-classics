@@ -3,7 +3,7 @@ import { test } from 'node:test';
 
 import { CHARACTERS } from '../src/characters/index.js';
 import { diverse, EYE_COLORS, HAIR_COLORS, SKIN_TONES, swatch, toHex } from '../src/characters/person.js';
-import { Sculpt } from '../src/models/sdf.js';
+import { Sculpt } from 'madness-engine/models/sdf';
 
 const { cop, punk, viking } = CHARACTERS;
 

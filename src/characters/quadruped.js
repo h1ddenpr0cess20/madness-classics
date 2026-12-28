@@ -24,9 +24,9 @@
  * `wag` (how much the tail goes), and `after(k, state)` for the rest.
  */
 
-import { fbm, noise, rgb } from '../models/sdf.js';
-import { coat, mix, smooth } from '../models/skins.js';
-import { ease, hump, jolt, stepLeg } from '../motion.js';
+import { fbm, noise, rgb } from 'madness-engine/models/sdf';
+import { coat, mix, smooth } from 'madness-engine/models/skins';
+import { ease, hump, jolt, stepLeg } from 'madness-engine/motion';
 
 const LEGS = [['FL', 1, 1], ['FR', -1, 1], ['BL', 1, -1], ['BR', -1, -1]];
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];

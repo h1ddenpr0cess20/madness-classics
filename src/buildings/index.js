@@ -1,4 +1,4 @@
-import { Mesher } from '../mesher.js';
+import { Mesher } from 'madness-engine/mesher';
 import { PALETTE, barrel, crate, drawTimber, logPile, pickFrom, rngFor } from './common.js';
 import * as california from './california.js';
 import * as newyork from './newyork.js';
@@ -14,7 +14,7 @@ export { castleScaffold } from './castle.js';
 export { CALIFORNIA_FOOTPRINTS } from './california.js';
 export { NEWYORK_FOOTPRINTS } from './newyork.js';
 export { PACK_LABELS, PACK_OF } from './packs/index.js';
-export { createGraniteKitchen } from '../props/granite-kitchen.js';
+export { createGraniteKitchen } from 'madness-engine/props/granite-kitchen';
 
 /**
  * The buildings of a medieval town, drawn from boxes, beams and rocks: the

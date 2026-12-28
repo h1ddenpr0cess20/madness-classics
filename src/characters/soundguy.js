@@ -1,6 +1,6 @@
 import { cloth, hold, onBody, person } from './person.js';
 import { beard, glasses, headphones } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Sound Engineer: a black T-shirt, big headphones, a beard, glasses, a

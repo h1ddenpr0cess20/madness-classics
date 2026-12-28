@@ -1,6 +1,6 @@
 import { cloth, onBody, person, shell, strap } from './person.js';
 import { print } from './wardrobe.js';
-import { mag } from '../motion.js';
+import { mag } from 'madness-engine/motion';
 
 /**
  * The Stunt Double: built, in a padded jumpsuit with the knee and elbow pads

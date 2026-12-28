@@ -1,6 +1,6 @@
 import { buttons, cloth, person, shell, skirt, trunk, carry } from './person.js';
 import { cap } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Muscle: Mr. Big's. Huge, in a dark overcoat too small for him, the

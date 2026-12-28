@@ -1,4 +1,4 @@
-import { bands } from '../models/skins.js';
+import { bands } from 'madness-engine/models/skins';
 import { axisRot, cloth, person, shell, strap, carry } from './person.js';
 import { mustache } from './wardrobe.js';
 

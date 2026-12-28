@@ -1,5 +1,5 @@
-import { mix, smooth } from '../models/skins.js';
-import { rgb } from '../models/sdf.js';
+import { mix, smooth } from 'madness-engine/models/skins';
+import { rgb } from 'madness-engine/models/sdf';
 import { bird, hue, iridescent, plumed } from './bird.js';
 
 /**

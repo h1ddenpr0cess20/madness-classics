@@ -188,8 +188,8 @@ export function pine(m, { hi = true, seed = 0, needle = 'needle', bark = 'bark' 
 // ———————————————————————————————————————————————— trees of limbs and leaf cards
 
 // The oak, maple, elm and birch of limbs and leaf cards, and the spruce of needle cards: flora/trees.js.
-export { leafy, spruce, SIZES as CARD_TREE_SIZES, LEAFY_FORMS } from './flora/trees.js';
-import { leafy, spruce } from './flora/trees.js';
+export { leafy, spruce, SIZES as CARD_TREE_SIZES, LEAFY_FORMS } from 'madness-engine/flora/trees';
+import { leafy, spruce } from 'madness-engine/flora/trees';
 
 const BLOOM = { spring: '#f6d8e8', summer: null, autumn: '#d8402a', winter: null };
 

@@ -1,5 +1,5 @@
-import { noise, rgb } from '../models/sdf.js';
-import { mix, smooth } from '../models/skins.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { mix, smooth } from 'madness-engine/models/skins';
 
 /**
  * A treasure chest: oak planks with the grain in them, a barrel-vaulted lid

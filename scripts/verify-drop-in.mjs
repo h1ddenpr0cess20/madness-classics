@@ -33,10 +33,11 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
 
 import { GAMES } from './drop-in/games.mjs';
+import { at, CLASSICS, ENGINE } from './paths.mjs';
+import { migrate } from './migrate.mjs';
 import { compareMusic } from './drop-in/audio-diff.mjs';
 import { compareKit, compareLibrary, compareMoods, ORIGINS } from './drop-in/library-diff.mjs';
 import { compareInput } from './drop-in/input-diff.mjs';
@@ -45,8 +46,6 @@ import { dropInPackage } from './drop-in/package-mode.mjs';
 import { comparePhysics } from './drop-in/physics-diff.mjs';
 import { compareShaders } from './drop-in/shaders-diff.mjs';
 import { compareView } from './drop-in/view-diff.mjs';
-
-const ENGINE = join(dirname(fileURLToPath(import.meta.url)), '..', 'src');
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i < 0 ? undefined : args[i + 1]; };
@@ -67,13 +66,20 @@ const run = (dir, command, commandArgs) => new Promise((done) => {
   child.on('close', (code) => done({ code, out }));
 });
 
+/** The engine and the classics, each packed once: the two files to `npm install`. */
 let packed = null;
-const pack = async () => {
-  if (packed) return packed;
-  const root = join(ENGINE, '..');
-  const { code, out } = await run(root, 'npm', ['pack', '--pack-destination', work, '--silent']);
+const pack = () => (packed ??= Promise.all([ENGINE, CLASSICS].map(async (src) => {
+  const { code, out } = await run(join(src, '..'), 'npm', ['pack', '--pack-destination', work, '--silent']);
   if (code) throw new Error(`npm pack failed: ${out}`);
-  return (packed = join(work, out.trim().split('\n').at(-1)));
+  return join(work, out.trim().split('\n').at(-1));
+})));
+
+/** Puts both packages in a copy of a game, as they are here, and sends its imports to the one that has each file. */
+const link = (dir) => {
+  migrate(dir);
+  mkdirSync(join(dir, 'node_modules'), { recursive: true });
+  symlinkSync(join(ENGINE, '..'), join(dir, 'node_modules', 'madness-engine'), 'dir');
+  symlinkSync(join(CLASSICS, '..'), join(dir, 'node_modules', 'madness-classics'), 'dir');
 };
 
 const tests = (dir) => new Promise((done) => {
@@ -101,15 +107,15 @@ async function onEngine(name, dir) {
   if (skipTests) return;
   const linked = join(work, name, 'engine');
   copyGame(dir, linked);
-  mkdirSync(join(linked, 'node_modules'), { recursive: true });
-  symlinkSync(join(ENGINE, '..'), join(linked, 'node_modules', 'madness-engine'), 'dir');
+  link(linked);
   const a = await tests(linked);
   report(a.fail === 0 && a.tests > 0, `own tests, on this engine: ${a.pass}/${a.tests} pass`);
   if (a.fail) console.log(a.out.split('\n').filter((l) => /not ok|error|Error/.test(l)).slice(0, 20).join('\n'));
   if (!asPackage) return;
   const packaged = join(work, name, 'package');
   copyGame(dir, packaged);
-  const install = await run(packaged, 'npm', ['install', '--no-audit', '--no-fund', await pack()]);
+  migrate(packaged);
+  const install = await run(packaged, 'npm', ['install', '--no-audit', '--no-fund', ...await pack()]);
   report(install.code === 0, install.code === 0 ? 'installed with the engine as a package' : `npm install failed:\n${install.out.slice(-600)}`);
   if (install.code) return;
   const [c, built] = await Promise.all([tests(packaged), run(packaged, 'npx', ['vite', 'build'])]);
@@ -142,7 +148,7 @@ for (const [name, g] of Object.entries(GAMES)) {
     if (moods) report(moods.ok, moods.ok ? `moods: all ${moods.sets} sets' moods${moods.grades ? ` and ${moods.grades} grades` : ''} are the game's own looks and film` : `moods differ: ${moods.detail}`);
     for (const [gamePath, libPath] of Object.entries(ORIGINS[name] ?? {})) {
       if (!libPath.startsWith('music/band')) continue;
-      const sound = await compareMusic(join(dir, gamePath), join(ENGINE, libPath));
+      const sound = await compareMusic(join(dir, gamePath), at(libPath));
       report(sound.ok, sound.ok ? `${libPath} played: ${sound.calls} Web Audio calls, the same as the game's ${gamePath}` : `${libPath} sounds different at ${sound.detail}`);
     }
     if (g.view === 'town') {
@@ -171,7 +177,7 @@ for (const [name, g] of Object.entries(GAMES)) {
   const pkg = join(work, name, 'package');
   copyGame(dir, pkg);
   dropInPackage(name, pkg);
-  const install = await run(pkg, 'npm', ['install', '--no-audit', '--no-fund', await pack()]);
+  const install = await run(pkg, 'npm', ['install', '--no-audit', '--no-fund', ...await pack()]);
   report(install.code === 0, install.code === 0 ? 'installed with the engine as a package' : `npm install failed:\n${install.out.slice(-600)}`);
   if (install.code) continue;
   const [c, built] = await Promise.all([tests(pkg), run(pkg, 'npx', ['vite', 'build'])]);

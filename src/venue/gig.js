@@ -1,10 +1,10 @@
 import { createHype, earn, smashed } from './hype.js';
 import { heal, hurt, createIntegrity, HARM, revive, shattered } from './integrity.js';
-import { BREAK_SPEED, createBall, placeBall, PUSH, ROLL_DRAG, stepBall, TOP_SPEED } from '../physics.js';
+import { BREAK_SPEED, createBall, placeBall, PUSH, ROLL_DRAG, stepBall, TOP_SPEED } from 'madness-engine/physics';
 import { BALL_RADIUS, createRoll, stepRoll } from './roll.js';
 import { closingSpeed, resolveImpact } from './smash.js';
 import { buildVenue, DEPTH, HEADING } from './venue.js';
-import { groundAxes } from '../views/arcade.js';
+import { groundAxes } from 'madness-engine/views/arcade';
 
 /** What smashing a prop is worth. */
 export const PROP_HYPE = 15;

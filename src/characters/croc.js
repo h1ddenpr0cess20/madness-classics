@@ -1,7 +1,7 @@
-import { coat, mix, smooth } from '../models/skins.js';
-import { rgb, shingles } from '../models/sdf.js';
+import { coat, mix, smooth } from 'madness-engine/models/skins';
+import { rgb, shingles } from 'madness-engine/models/sdf';
 import { quadruped } from './quadruped.js';
-import { hump } from '../motion.js';
+import { hump } from 'madness-engine/motion';
 
 /**
  * The Saltwater Croc: up out of the harbor and onto the rocks, long and

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { faces, halfTimber, windowOn } from '../src/buildings/common.js';
 import { createBuildings, FOOTPRINTS } from '../src/buildings/index.js';
-import { Mesher } from '../src/mesher.js';
+import { Mesher } from 'madness-engine/mesher';
 
 const { modelFor } = createBuildings();
 

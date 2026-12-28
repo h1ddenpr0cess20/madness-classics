@@ -1,7 +1,7 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { cord, hold, onBody, person } from './person.js';
 import { suitFront } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Camden Punk: a green mohican a foot high, a leather jacket studded

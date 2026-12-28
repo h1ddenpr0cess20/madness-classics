@@ -1,5 +1,5 @@
-import { noise, rgb } from '../models/sdf.js';
-import { grainy, mix } from '../models/skins.js';
+import { noise, rgb } from 'madness-engine/models/sdf';
+import { grainy, mix } from 'madness-engine/models/skins';
 
 /**
  * A healing potion: a round flask of clear glass (the marble's glass) with

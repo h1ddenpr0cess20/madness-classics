@@ -17,7 +17,7 @@
  * ground, so that's only as much as it takes to cast its shadow.
  */
 
-import { share } from '../motion.js';
+import { share } from 'madness-engine/motion';
 
 const R = 0.5;
 const ICE_COLORS = ['#f8fcff', '#f1f8ff', '#f4f6ff', '#f3fbff'];

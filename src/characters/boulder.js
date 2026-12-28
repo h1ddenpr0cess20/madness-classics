@@ -14,7 +14,7 @@
  * `createBoulder` gives { group, pose(state) } like the other creatures.
  */
 
-import { ease, jolt, spring, hump } from '../motion.js';
+import { ease, jolt, spring, hump } from 'madness-engine/motion';
 
 // Rock's noise (geometry.js), as it is.
 const hash = (x, y, z) => {

@@ -1,7 +1,7 @@
-import { coat } from '../models/skins.js';
+import { coat } from 'madness-engine/models/skins';
 import { cloth, person, strap, carry } from './person.js';
 import { mustache, suitFront } from './wardrobe.js';
-import { pos } from '../motion.js';
+import { pos } from 'madness-engine/motion';
 
 /**
  * The Angry Neighbor: a pink-faced man in a terry-cloth bathrobe and

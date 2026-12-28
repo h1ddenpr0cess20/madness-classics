@@ -1,4 +1,4 @@
-import { grainy } from '../models/skins.js';
+import { grainy } from 'madness-engine/models/skins';
 
 /**
  * What there is to find in the discourse, sculpted the same way as the rest

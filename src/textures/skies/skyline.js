@@ -1,5 +1,5 @@
 import { mix } from '../venue.js';
-import { finishSky, grain, seeded } from '../skyfinish.js';
+import { finishSky, grain, seeded } from 'madness-engine/textures/skyfinish';
 
 /**
  * The sky round the stop, painted on a canvas: a gradient from `sky`, the

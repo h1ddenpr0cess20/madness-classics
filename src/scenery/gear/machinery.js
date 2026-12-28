@@ -1,4 +1,4 @@
-import { createStatic } from '../../models/model.js';
+import { createStatic } from 'madness-engine/models/model';
 import { BUMPERS, BURSTS, DROPS, RIDES } from './travel.js';
 import { canvas, floorTexture, gaffTexture, glowTexture, grilleTexture, panelTexture, shutterTexture, texture, tiled } from '../../textures/venue.js';
 import casePickup from '../../props/case.js';
