@@ -41,7 +41,7 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
-    "madness-engine": "github:h1ddenpr0cess20/madness-engine#c73a18ab320d0fccd3c08b6f7981f74fa3c1a0df",
+    "madness-engine": "github:h1ddenpr0cess20/madness-engine#3dd6838dd9c35a3c18a19559ccdb7096c9945681",
     "vite": "^8.4.5"
   },
   "overrides": {
