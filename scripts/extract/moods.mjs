@@ -18,7 +18,7 @@
  * they differ, both are kept as everything else is: the newest game's (or
  * the most games') at the name, the other at `<name>.<game>`.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -307,101 +307,3 @@ mood.paintRoom = (options) => paintRoom({ ...mood.room, ...options });
 export default mood;
 `;
 }
-
-/** The newest of a list of games. */
-const newest = (games) => Math.max(...games.map((g) => ORDER.indexOf(g)));
-
-/**
- * Things of the same name from several games, `{ game, name, text }`, as the
- * library keeps them: one name each, the versions that differ beside the one
- * at the name (the most games', or on a tie the newest game's) as `name.game`.
- */
-export function versions(things) {
-  const byName = new Map();
-  for (const t of things.map((x, at) => ({ ...x, at }))) {
-    if (!byName.has(t.name)) byName.set(t.name, new Map());
-    const v = byName.get(t.name);
-    if (!v.has(t.text)) v.set(t.text, []);
-    v.get(t.text).push(t);
-  }
-  const out = [];
-  for (const [name, v] of byName) {
-    const ranked = [...v.values()].sort((a, b) => b.length - a.length || newest(b.map((t) => t.game)) - newest(a.map((t) => t.game)));
-    ranked.forEach((same, i) => {
-      const oldest = ORDER[Math.min(...same.map((t) => ORDER.indexOf(t.game)))];
-      for (const t of same) out.push({ ...t, key: i === 0 ? name : `${name}.${oldest}`, games: same.map((s) => s.game) });
-    });
-  }
-  // In the order they came in: by game, then as the game has them.
-  return out.sort((a, b) => a.at - b.at);
-}
-
-/** `moods/index.js`: every mood by name, in the order the games play them. */
-export function indexText(moods) {
-  const seen = new Set();
-  const list = moods.filter((m) => !seen.has(m.key) && seen.add(m.key));
-  const local = (key) => (/^[A-Za-z_$][\w$]*$/.test(key) ? key : key.replace(/\W+(\w)/g, (_, c) => c.toUpperCase()));
-  const imports = list.map((m) => `import ${local(m.key)} from './${m.key}.js';`).join('\n');
-  const lines = [];
-  let game = null, line = '';
-  for (const m of list) {
-    if (m.game !== game) {
-      if (line) lines.push(line);
-      lines.push(`  // ${m.game}`);
-      game = m.game;
-      line = ' ';
-    }
-    const entry = local(m.key) === m.key ? m.key : `${literal(m.key)}: ${local(m.key)}`;
-    if (line.length + entry.length > 100) { lines.push(line); line = ' '; }
-    line += ` ${entry},`;
-  }
-  if (line) lines.push(line);
-  return `${imports}
-
-/**
- * Every set's mood, by name: its light, its sky and reflections, its film,
- * its weather and its music. Hand one to \`stage.setMood\`.
- */
-export const MOODS = {
-${lines.join('\n')}
-};
-`;
-}
-
-/** `moods/grades.js`: every grade by name, on the film its game gives it, by game. */
-export function gradesText(grades) {
-  const seen = new Set();
-  const lines = [];
-  let game = null;
-  for (const g of grades.filter((x) => !seen.has(x.key) && seen.add(x.key))) {
-    if (g.game !== game) lines.push(`  // ${(game = g.game)}`);
-    lines.push(`  ${/^[A-Za-z_$][\w$]*$/.test(g.key) ? g.key : literal(g.key)}: ${literal(g.film, '  ')},`);
-  }
-  return `/**
- * Every grade the games shoot a picture on, by name, with the film its game
- * gives it: \`filter\`, the grade itself (a CSS filter for the canvas and
- * nothing else); \`grain\`, how much grain dances over the picture;
- * \`vignette\`, the shadow round its edges; \`ui\`, a filter for the interface
- * too, where the game shoots it on the same stock (the noir's). Hand one to
- * \`stage.film.set\` (film.js). A set's mood (\`moods/*\`) has its own film, its
- * weather's included (a sandstorm's haze).
- */
-export const GRADES = {
-${lines.join('\n')}
-};
-`;
-}
-
-const WEATHER = { rain: 'rain', snow: 'snow', sand: 'a sandstorm', petals: 'falling petals' };
-
-/** What a mood is, in a line, for `docs/library.md`. */
-export function moodLine(m) {
-  const { name, look, film, weather, music } = m.mood;
-  const what = look.genre ?? look.country ?? look.place;
-  const kind = [name.toLowerCase().includes(what?.toLowerCase()) ? null : what, look.year].filter(Boolean).join(', ');
-  const parts = [film?.grade ? `the ${film.grade} grade` : film ? 'no grade' : 'no film', weather ? WEATHER[weather] ?? weather : null].filter(Boolean);
-  return `${name}${kind ? ` (${kind})` : ''}: ${parts.join(', ')}; \`${music.theme}\` at ${music.tempo} on \`${music.band}\``;
-}
-
-/** Whether the game in `dir` has moods to take. */
-export const hasMoods = (game, dir) => Boolean(MOODS[game]) && existsSync(join(dir, MOODS[game].venues));

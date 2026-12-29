@@ -1,6 +1,6 @@
 # Madness Classics
 
-The characters, sets, bands, gear and buildings of the games [Madness Engine](https://github.com/h1ddenpr0cess20/madness-engine) grew out of: the rolling games (Madness, Dungeon Roller, Catroller, the Rock 'n' Rollers, Metroll, Metrlol, Petroll), Blubber and the Moat series. They were part of the engine until the engine moved on to its measured, realistic people and things, and they work with it as they did.
+The characters, sets, bands, gear and buildings of the games [Madness Engine](https://github.com/h1ddenpr0cess20/madness-engine) grew out of: the rolling games (Madness, Dungeon Roller, Catroller, the Rock 'n' Rollers, Metroll, Metrlol, Petroll), Blubber and the Moat series; and the electric car, bus and freighter. They were part of the engine until the engine moved on to its measured, realistic people and things, and they work with it as they did.
 
 | Import | What is there |
 |---|---|
@@ -11,6 +11,7 @@ The characters, sets, bands, gear and buildings of the games [Madness Engine](ht
 | `madness-classics/music/…` | The bands and their themes, music theory, and the scores of the Moat games (`moat`, `moat-ii`, `moat-iii`). |
 | `madness-classics/venue/…` | Tile-based venues: their rules, physics and meshes ([guide](docs/venue.md)). |
 | `madness-classics/scenery/…` | Streets, traffic, light shows, dungeons, mazes and stage gear. |
+| `madness-classics/vehicles` | The electric car, bus and freighter, drivable, and everything `madness-engine/vehicles` exports, so it can stand in for it. |
 | `madness-classics/buildings` | The Moat series' buildings: the medieval town, California, New York, nine city packs, and Blood Moat's graveyard and Halloween pieces (`buildings/halloween`). |
 | `madness-classics/flora` | The low-poly trees and rocks of the Moat games. |
 | `madness-classics/textures/…` | Their rooms, skies, floors, walls and roofs. |

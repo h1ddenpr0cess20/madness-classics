@@ -12,6 +12,7 @@
     "./props": "./src/props/index.js",
     "./moods": "./src/moods/index.js",
     "./buildings": "./src/buildings/index.js",
+    "./vehicles": "./src/vehicles/index.js",
     "./*.js": "./src/*.js",
     "./*": "./src/*.js"
   },

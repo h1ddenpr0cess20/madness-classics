@@ -4,7 +4,7 @@
  * ?m=rat,orc&clip=walk&yaw=0.6&pitch=0.3&dist=1.4&time=0
  * (time fixed for a still, t how far into the clip; no time and it plays;
  * detail=0.5 for the board's mesh; ty=0.6 to look at that height). A model
- * not in the game's `definitions` is taken from the engine's library.
+ * not in the game's `definitions` is taken from the classics or the engine.
  *
  * The page needs `#view` and `#bar`. `startViewer({ definitions })` takes the
  * game's cast and props, as a list of objects by name; `paintRoom` is the
@@ -63,7 +63,7 @@ export async function startViewer({ definitions = [], paintRoom = venueRoom, cre
   let models = [];
   const state = { look: params.has('ty') ? Number(params.get('ty')) : null, clip: params.get('clip') ?? 'idle', t: Number(params.get('t') ?? 0), yaw: Number(params.get('yaw') ?? 0.6), pitch: Number(params.get('pitch') ?? 0.32), dist: Number(params.get('dist') ?? 1), time: params.has('time') ? Number(params.get('time')) : null, playing: !params.has('time') };
 
-  /** A definition by name: from the game's, or from the engine's library. */
+  /** A definition by name: from the game's, or from the classics and the engine. */
   const load = (name) => definitions.map((d) => d[name]).find(Boolean) ?? CHARACTERS[name] ?? ALL_PROPS[name];
 
   async function place(names, detail = 1) {

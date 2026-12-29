@@ -235,8 +235,8 @@ test('nothing here is a copy of the engine\'s, or reaches out of the package', (
 });
 
 test('a game is moved: what is here is imported from here, and the engine\'s is left alone', () => {
-  assert.ok(isClassic('characters') && isClassic('characters/punk') && isClassic('music/band.js') && isClassic('props/gold'));
-  assert.ok(!isClassic('gfx') && !isClassic('heroes/marble') && !isClassic('textures/wood') && !isClassic('characters/nobody'));
+  assert.ok(isClassic('characters') && isClassic('characters/punk') && isClassic('music/band.js') && isClassic('props/gold') && isClassic('vehicles') && isClassic('vehicles/freighter'));
+  assert.ok(!isClassic('gfx') && !isClassic('heroes/marble') && !isClassic('textures/wood') && !isClassic('vehicles/semi') && !isClassic('characters/nobody'));
   assert.equal(
     rewrite("import a from 'madness-engine/characters/punk';\nimport * as GFX from \"madness-engine/gfx\";\nawait import(`madness-engine/moods`);"),
     "import a from 'madness-classics/characters/punk';\nimport * as GFX from \"madness-engine/gfx\";\nawait import(`madness-classics/moods`);",

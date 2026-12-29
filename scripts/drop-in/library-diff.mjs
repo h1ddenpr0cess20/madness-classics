@@ -107,7 +107,7 @@ export function compareLibrary(game, dir) {
   let files = 0;
   for (const [gamePath, libPath] of Object.entries(map)) {
     const [file, fn] = gamePath.split('#');
-    if (!existsSync(join(dir, file))) return { ok: false, detail: `${file} is not in the game any more (npm run extract)` };
+    if (!existsSync(join(dir, file))) return { ok: false, detail: `${file} is not in the game any more` };
     let theirs = readFileSync(join(dir, file), 'utf8');
     if (fn) theirs = lift(theirs, fn, SOURCES[game].find((g) => g.fn === fn && g.from === file).name);
     else theirs = edited(libPath, theirs);
@@ -132,7 +132,7 @@ export function compareLibrary(game, dir) {
     if (g.fn) continue;
     const names = g.only ?? readdirSync(join(dir, g.from)).filter((n) => n.endsWith('.js') && statSync(join(dir, g.from, n)).isFile() && !g.skip?.includes(n));
     const missing = names.map((n) => posix.join(g.from, n)).filter((p) => !(p in map));
-    if (missing.length) return { ok: false, detail: `the game has ${missing.join(', ')}, which the library hasn't taken yet (npm run extract)` };
+    if (missing.length) return { ok: false, detail: `the game has ${missing.join(', ')}, which the library hasn't taken` };
   }
   return { ok: true, files };
 }
@@ -150,14 +150,14 @@ export async function compareMoods(game, dir) {
   for (const m of moods) {
     const versions = ours.filter((n) => n === `${m.name}.js` || (n.startsWith(`${m.name}.`) && n.endsWith('.js')));
     if (!versions.some((n) => readFileSync(at(`moods/${n}`), 'utf8') === moodText(m, `moods/${n}`))) {
-      return { ok: false, detail: `the library hasn't the mood of the set ${m.name} (${m.gamePath}) as the game has it (npm run extract)` };
+      return { ok: false, detail: `the library hasn't the mood of the set ${m.name} (${m.gamePath}) as the game has it` };
     }
   }
   const { GRADES } = await import(pathToFileURL(at('moods/grades.js')).href);
   const grades = Object.entries(await gradesOf(game, dir));
   for (const [name, film] of grades) {
     const versions = Object.keys(GRADES).filter((k) => k === name || k.startsWith(`${name}.`));
-    if (!versions.some((k) => isDeepStrictEqual(GRADES[k], film))) return { ok: false, detail: `the library hasn't the ${name} grade as the game has it (npm run extract)` };
+    if (!versions.some((k) => isDeepStrictEqual(GRADES[k], film))) return { ok: false, detail: `the library hasn't the ${name} grade as the game has it` };
   }
   return { ok: true, sets: moods.length, grades: grades.length };
 }

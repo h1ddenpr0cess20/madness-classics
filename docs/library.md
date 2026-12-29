@@ -262,6 +262,16 @@ The world round the ball: the town's street furniture and vehicles (`bakeData` i
 | `scenery/street` | `street` (petroll)<br>`street.metrlol` (metrlol) | The furniture of the streets and yards, sculpted. |
 | `scenery/vehicles` | `vehicles` (petroll)<br>`vehicles.metrlol` (metrlol) | The traffic, sculpted: a sedan, a hatchback, a pickup, a box truck, a tanker, and a rusted-out junker for the yard. |
 
+## vehicles
+
+Drivable, at real size, with wheels that roll and steer. `vehicles/driving` is the model they drive by, and `vehicles/parts` their wheels and shapes.
+
+| Path | What it is |
+|---|---|
+| `vehicles/electric-car` | `createElectricCar(GFX, { scale, paint, accent, light, wheels })`: the electric car. |
+| `vehicles/electric-bus` | `createElectricBus(GFX, …)`: the electric bus. |
+| `vehicles/freighter` | `createFreighter(GFX, …)`: the electric freighter. |
+
 ## textures
 
 Painted on canvases at startup. `painters` is the toolkit and the floors and walls; `venue` the rock clubs' floors, walls, belts, grilles, tape, shutters, panels and glows; `town/` the town's; `lava` a material; `rooms/` what shiny things reflect (each `paintRoom`) and `skies/` what is round the scene (each `paintSky`).

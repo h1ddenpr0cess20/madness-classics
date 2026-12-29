@@ -1,9 +1,8 @@
 /**
  * Where the library is more than the games: what the engine changes in a
  * game's file as it takes it. The library is each game's code with these
- * changes and nothing else. `npm run extract` makes them as it takes each
- * file; `npm run verify` makes them to the game's file before it compares
- * the two, and in the copy of the game whose tests it runs, so that the
+ * changes and nothing else. They were made as each file was taken;
+ * `npm run verify` makes them to the game's file before it compares the two, and in the copy of the game whose tests it runs, so that the
  * game is tested as the engine has it.
  *
  * Each edit is `{ at, why, edit(text) }`: `at` matches the place of the

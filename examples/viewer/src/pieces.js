@@ -15,6 +15,9 @@ import { PROPS } from 'madness-classics/scenery/gear/decor';
 import { createBumperMesh, createDropMesh, createGateMesh, createLiftMesh, createPanelMesh, createPickupMesh, createPyroMesh } from 'madness-classics/scenery/gear/machinery';
 import { BUMPERS, BURSTS, DROPS, RIDES } from 'madness-classics/scenery/gear/travel';
 import { createGate, createWallLights } from 'madness-classics/scenery/mazepieces';
+import { createElectricBus } from 'madness-classics/vehicles/electric-bus';
+import { createElectricCar } from 'madness-classics/vehicles/electric-car';
+import { createFreighter } from 'madness-classics/vehicles/freighter';
 
 /** A Mesher's finished parts, one mesh each, colored by material name. */
 export function meshesOf(parts, colors = {}) {
@@ -364,4 +367,25 @@ const gearItems = () => {
   return items;
 };
 
-export const pieces = () => [...treeItems(), ...buildingItems(), dungeonItem(), ...blubberItems(), ...FIXTURES.map(fixtureItem), ...gearItems()];
+// ———————————————————————————————————————————————— vehicles
+
+/** What the driver does in each clip. */
+const DRIVES = { idle: {}, drive: { throttle: 1 }, 'turn left': { throttle: 1, steer: 1 }, 'turn right': { throttle: 1, steer: -1 }, reverse: { brake: 1 } };
+const vehicleItems = () => [['electric-car', 'Electric car', createElectricCar], ['electric-bus', 'Electric bus', createElectricBus], ['freighter', 'Electric freighter', createFreighter]].map(([id, name, create]) => ({
+  id: `vehicles/${id}`, category: 'Vehicles', group: 'vehicles', name, source: `vehicles/${id}`, kind: 'object',
+  build() {
+    const vehicle = create(GFX);
+    let clip = 'idle', last = 0;
+    // Driven as a game drives it, and held where it is.
+    const pose = ({ clip: now = 'idle', time = 0 }) => {
+      if (now !== clip) { clip = now; vehicle.reset(); last = time; }
+      vehicle.update(Math.max(0, time - last), DRIVES[clip] ?? {});
+      last = time;
+      vehicle.group.position.set(0, 0, 0);
+      vehicle.group.rotation.y = 0;
+    };
+    return { object: vehicle.group, pose, clips: Object.keys(DRIVES) };
+  },
+}));
+
+export const pieces = () => [...vehicleItems(), ...treeItems(), ...buildingItems(), dungeonItem(), ...blubberItems(), ...FIXTURES.map(fixtureItem), ...gearItems()];
