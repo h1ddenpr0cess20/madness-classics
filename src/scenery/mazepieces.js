@@ -1,4 +1,4 @@
-import { glow, surface } from 'madness-engine/textures/blubber';
+import { glow, surface } from '../textures/blubber.js';
 
 /**
  * (From Blubber.) The pieces a maze night is dressed in: the candles and
