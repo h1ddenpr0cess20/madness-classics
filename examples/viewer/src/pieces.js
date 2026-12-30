@@ -9,12 +9,14 @@ import { createBuildings, FOOTPRINTS, CALIFORNIA_FOOTPRINTS, NEWYORK_FOOTPRINTS,
 import * as halloween from 'madness-classics/buildings/halloween';
 import { FLORA } from 'madness-classics/flora';
 import { createDungeonMeshes, createExit, createTorches, flicker } from 'madness-classics/scenery/dungeon';
+import { createBlubber } from 'madness-classics/heroes/blubber';
 import { createIceCube } from 'madness-classics/scenery/ice';
 import { createLightshow } from 'madness-classics/scenery/lightshow';
 import { PROPS } from 'madness-classics/scenery/gear/decor';
 import { createBumperMesh, createDropMesh, createGateMesh, createLiftMesh, createPanelMesh, createPickupMesh, createPyroMesh } from 'madness-classics/scenery/gear/machinery';
 import { BUMPERS, BURSTS, DROPS, RIDES } from 'madness-classics/scenery/gear/travel';
 import { createGate, createWallLights } from 'madness-classics/scenery/mazepieces';
+import { createBogMaterial } from 'madness-classics/textures/bog';
 import { createElectricBus } from 'madness-classics/vehicles/electric-bus';
 import { createElectricCar } from 'madness-classics/vehicles/electric-car';
 import { createFreighter } from 'madness-classics/vehicles/freighter';
@@ -135,8 +137,32 @@ const dungeonItem = () => ({
 });
 
 
-/** Blubber's pieces: the ice cube that the winter walls are built of, the moon gate, the candles on the walls, and the bog. */
+/** Blubber's pieces: the berry itself, the ice cube that the winter walls are built of, the moon gate, the candles on the walls, and the bog. */
 const blubberItems = () => [
+  {
+    // Floating at its own height, framed on the berry rather than on its halos, which spread far wider.
+    id: 'heroes/blubber', category: 'Dungeon', group: 'maze (blubber)', name: 'Blubber, the blueberry', source: 'heroes/blubber.js', kind: 'object',
+    build() {
+      const berry = createBlubber(GFX, { size: 1 });
+      berry.group.position.y = 0.75;
+      let last = 0;
+      const pose = ({ time }) => { berry.update(Math.max(0, time - last)); last = time; };
+      pose({ time: 0.016 });
+      return { object: berry.group, pose, frame: { center: [0, 0.75, 0], radius: 0.62 }, info: { Source: 'heroes/blubber.js' } };
+    },
+  },
+  {
+    id: 'textures/bog', category: 'Dungeon', group: 'maze (blubber)', name: 'Bog (shader)', source: 'textures/bog.js', kind: 'object',
+    build() {
+      const material = createBogMaterial(GFX);
+      const pool = new GFX.Mesh(new GFX.PlaneGeometry(3, 3, 1, 1), material);
+      pool.rotation.x = -Math.PI / 2;
+      pool.frustumCulled = false;
+      const pose = ({ time }) => { if (material.uniforms?.uTime) material.uniforms.uTime.value = time; };
+      pose({ time: 0 });
+      return { object: pool, pose, dark: true, info: { Source: 'textures/bog.js' } };
+    },
+  },
   {
     id: 'scenery/ice-cube', category: 'Dungeon', group: 'maze (blubber)', name: 'Ice cube', source: 'scenery/ice.js', kind: 'object',
     build() {

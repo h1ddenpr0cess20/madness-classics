@@ -230,19 +230,24 @@ What lies about to be picked up: sculpted, still, for `createStatic`, and the co
 | `props/demo` | `demo` (metroll) | A demo tape: a cassette in a dark shell, its two halves screwed together at the corners and the foot, a paper label on each side — the side's letter in a box, a red band, DEMO in marker and the band's name crossed out and written again under it — and a window through it all where the two hubs sit with the tape wound on them, more on one than the other. |
 | `props/globe` | `globe` (rocknroller-iii) | A snow globe: a souvenir, three hide at every stop. |
 | `props/gold` | `gold` (dungeon-roller) | A heap of gold: coins piled up in a mound, two stacks of them beside it, more slid off onto the floor, each coin a proper coin — a raised rim, a milled edge and a star struck in the middle of it — and three cut gems in among them: a ruby, an emerald and a sapphire, faceted, the light coming through them. |
+| `props/halloween` | `halloween` (blubber) | October's scenery: hay bales, dead trees, a scarecrow, gravestones and stone crosses, an obelisk, coffins, heaps of bones, glowing toadstools and the witch's cauldron. |
+| `props/harvest` | `harvest` (blubber) | November's: the harvest lantern — a white pumpkin with rings of holes punched through it and a candle inside (`gourd`; dark, `whitepumpkin`) — corn shocks, barrels, a haystack with a pitchfork in it, and the feast table. |
 | `props/key` | `key` (dungeon-roller) | A key: big, old and gold. |
 | `props/lighter` | `lighter` (rocknroller, rocknroller-iii, metroll) | A lighter, held up and lit: the cheap disposable kind every pocket at the gig has one of. |
 | `props/pass` | `pass` (metroll, rocknroller-ii, rocknroller-iii, rocknroller) | A backstage pass: a laminated card on a lanyard. |
 | `props/pick` | `pick` (rocknroller, rocknroller-iii, metroll) | A pile of guitar picks: nine of them, slid into a heap, in the colors and the stuff picks come in — tortoiseshell, pearloid, plain celluloid in pink and blue and yellow and white — each the proper shape, a rounded triangle with a firm point, thin as a fingernail, some with a gold star or a ring printed on. |
 | `props/popcorn` | `popcorn` (rocknroller-ii) | A handful of popcorn, spilled from somebody's bucket: popped kernels in a heap, each one burst into four to six crinkled white wings round a little core, a scrap of the golden hull still stuck to it, a yellow blush of butter toward the hull. |
 | `props/potion` | `potion` (dungeon-roller) | A healing potion: a round flask of clear glass (the marble's glass) with the red draught glowing in it two thirds full, a few bubbles risen to the top of it; a cork pushed into the neck; a cord wound twice round the neck under the lip and knotted, its two ends hanging down over the shoulder, and on the longer one a paper tag with a red cross on it. |
+| `props/pumpkin` | `pumpkin` (blubber) | Pumpkins: a fat one of eight ribs, squat, its crown sunk round a crooked stalk, waxy orange deepening into the grooves. |
 | `props/record` | `record` (rocknroller) | A gold record: a disc of gold-plated vinyl, the grooves running round it in fine rings with the gaps between the songs showing, a rolled bead at its rim and a smooth run-out round the label; the label red, GOLD across it and SIDE A under that, the spindle hole through the middle. |
 | `props/reel` | `reel` (rocknroller-ii) | A golden reel: a film reel in gold, two flanges with six round windows in each and a rolled rim, a hub between them with a square spindle hole; the film wound thick on the hub between the flanges, the turns of it showing through the windows; and a length of it run off the bottom and out along the floor, the sprocket holes down both its edges and the frames between. |
 | `props/revive` | `revive` (dungeon-roller) | A revive potion: a tall teardrop of glass full of glowing gold, held in gold — a foot, ribs up its sides, a collar — with a phoenix's wings spreading from the neck and a flame of gold for a stopper. |
 | `props/suitcase` | `suitcase` (rocknroller-iii) | A suitcase: an old brown leather one lying flat, its lid sprung open on its hinges and leaning back, lined inside with striped red satin, and heaped full of guitar picks. |
+| `props/sweets` | `sweets` (blubber) | The sweets, from October to December. |
 | `props/tape` | `tape` (rocknroller-ii, rocknroller-iii, rocknroller) | A roll of gaffer tape: silver cloth tape wound on a card core, a hole clean through the middle, the turns of it showing on each side, and the loose end peeled up off it and curling away. |
 | `props/vinyl` | `vinyl` (metroll) | A crate of vinyl: a slatted wooden record crate with VINYL stenciled on its front and a hand hole in each end, packed with records in their sleeves standing face out and leaning back, the way you flip through them; the front one's cover a sunburst with the band's name across it, the ones behind in the colors the labels could afford; and one record pulled halfway up out of its sleeve to be shown off. |
 | `props/whetstone` | `whetstone` (metroll) | A whetstone: a two-sided sharpening stone, the coarse brown grit under the fine gray, its edges chamfered, its top worn into a shallow dish and dark and wet down the middle with gray slurry where the blade has been, a few beads of water standing on it; set in a walnut block with a tray cut for it and rubber feet under. |
+| `props/winter` | `winter` (blubber) | December's: the snow lantern — a cone of snowballs heaped in rings with a candle inside, glowing out between them (`snowlantern`; unlit, `snowheap`) — the big snowball that rolls down the halls, snowy pines, rocks under snow, and clusters of ice crystals. |
 
 ## scenery
 
@@ -262,6 +267,14 @@ The world round the ball: the town's street furniture and vehicles (`bakeData` i
 | `scenery/street` | `street` (petroll)<br>`street.metrlol` (metrlol) | The furniture of the streets and yards, sculpted. |
 | `scenery/vehicles` | `vehicles` (petroll)<br>`vehicles.metrlol` (metrlol) | The traffic, sculpted: a sedan, a hatchback, a pickup, a box truck, a tanker, and a rusted-out junker for the yard. |
 
+## heroes
+
+Things to play as that are drawn by code rather than sculpted: `update(dt)` them each frame.
+
+| Path | Versions (games) | What it is |
+|---|---|---|
+| `heroes/blubber` | `blubber` (blubber) | Blubber, the Blueberry avatar: a squashed deep-blue berry with a waxy bloom over a glowing juice core, five dried sepals in its crown, a rim glow and two halos, its skin moving in lobes of waves and its palette drifting (`createBlubber(GFX, { size })`; `update(dt)` each frame, `setMode` for idle, listening, thinking, speaking). |
+
 ## vehicles
 
 Drivable, at real size, with wheels that roll and steer. `vehicles/driving` is the model they drive by, and `vehicles/parts` their wheels and shapes.
@@ -274,10 +287,12 @@ Drivable, at real size, with wheels that roll and steer. `vehicles/driving` is t
 
 ## textures
 
-Painted on canvases at startup. `painters` is the toolkit and the floors and walls; `venue` the rock clubs' floors, walls, belts, grilles, tape, shutters, panels and glows; `town/` the town's; `lava` a material; `rooms/` what shiny things reflect (each `paintRoom`) and `skies/` what is round the scene (each `paintSky`).
+Painted on canvases at startup. `painters` is the toolkit and the floors and walls; `blubber` Blubber's surfaces and `bog` its shader; `venue` the rock clubs' floors, walls, belts, grilles, tape, shutters, panels and glows; `town/` the town's; `lava` a material; `rooms/` what shiny things reflect (each `paintRoom`) and `skies/` what is round the scene (each `paintSky`).
 
 | Path | Versions (games) | What it is |
 |---|---|---|
+| `textures/blubber` | `blubber` (blubber) | Every surface's texture, painted on a canvas at startup, as Dungeon Roller's stone is: a color map near white (the tile's color comes from the vertex colors under it) and a bump map that raises what stands out. |
+| `textures/bog` | `bog` (blubber) | The bog: something green brewing in the witch's clearings and round the edge of her wood. |
 | `textures/rooms/house` | `house` (catroller) | A room, as an equirectangular canvas: cream walls warm with lamplight, a dark window with the moon in it, a wooden floor. |
 | `textures/rooms/studio` | `studio` (madness) | The studio, as an equirectangular canvas: a dark room, lighter overhead, with a broad softbox above, a warm strip on one side and a cool one on the other. |
 | `textures/rooms/town` | `town` (metrlol, petroll) | What the chrome, the paint and the puddles reflect: the night, and the sodium and neon of the town round them. |

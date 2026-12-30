@@ -218,7 +218,7 @@ test('everything is imported by name through the package, as a game imports it',
   const engine = await import('madness-engine/props');
   assert.ok(CHARACTERS.punk && PROPS.pick && (await import('madness-classics/moods')).MOODS.noir);
   assert.ok((await import('madness-classics/characters/diver.rocknroller')).default);
-  assert.equal(Object.keys(CLASSIC_PROPS).length, 20);
+  assert.equal(Object.keys(CLASSIC_PROPS).length, 53);
   // The props here can stand in for the engine's: what it exports, they do.
   assert.equal(PROPS.chair, engine.PROPS.chair);
   assert.deepEqual(Object.keys(engine).filter((k) => !(k in { ...engine, PROPS })), []);
